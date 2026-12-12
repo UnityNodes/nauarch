@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://nauarch.rampartlabs.xyz"><b>Play now</b></a> &nbsp;·&nbsp;
-  <a href="https://nauarch.rampartlabs.xyz/fair-play"><b>Trailer and fair play</b></a> &nbsp;·&nbsp;
+  <a href="https://nauarch.unitynodes.com"><b>Play now</b></a> &nbsp;·&nbsp;
+  <a href="https://nauarch.unitynodes.com/fair-play"><b>Trailer and fair play</b></a> &nbsp;·&nbsp;
   <a href="https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6"><b>Realm on gnoweb</b></a> &nbsp;·&nbsp;
   <a href="#run-it-locally"><b>Run it locally</b></a>
 </p>
@@ -45,7 +45,7 @@ He also learns. One legal fleet per captain per day, revealed after a battle of 
 
 | Do this | You will see |
 |---|---|
-| Open [the site](https://nauarch.rampartlabs.xyz) and press **Take command** | A guest key is made in your browser and the harbour sends it 5 testnet GNOT. No extension, no seed phrase. |
+| Open [the site](https://nauarch.unitynodes.com) and press **Take command** | A guest key is made in your browser and the harbour sends it 5 testnet GNOT. No extension, no seed phrase. |
 | Press **Shuffle** or drag ships, then **Set sail** | `ChallengeNauarch` goes on chain with only the Merkle root of your board. Only the cells already shot leave your browser before the end. |
 | Fire at a cell | `Fire` is a transaction. The Nauarch answers with `Answer`, carrying the salt and proof for that cell. |
 | Watch his first shots | The bubble says why he chose the cell: "hunting from the Admiralty map", "finishing your wounded ship", "he remembers you" or "open-water odds". |
@@ -96,7 +96,7 @@ browser (guest key or Adena)            Nauarch agent (gnomcp)
 | Proof package | [`gno.land/p/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/seabed/v0`](https://onyx.testnets.gno.land/p/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/seabed/v0) |
 | gnoweb pages | [battles](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6) · [Admiralty map](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6:admiralty) · [season](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6:season) · [relics](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6:relics) · `:battle/<id>` · `:captain/<address>` |
 | JSON views | `GameJSON(id)` `HistoryJSON(id)` `PlayerJSON(addr)` `AdmiraltyJSON()` `ProfileJSON(addr)` `RelicsJSON(addr)` `CatalogJSON()` `SeasonJSON(n)` `BountiesJSON(addr)` |
-| Fair play | [What the realm guarantees, what it does not, and how to replay any battle from the chain](https://nauarch.rampartlabs.xyz/fair-play) |
+| Fair play | [What the realm guarantees, what it does not, and how to replay any battle from the chain](https://nauarch.unitynodes.com/fair-play) |
 
 ## Run it locally
 

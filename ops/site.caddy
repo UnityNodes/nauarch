@@ -1,5 +1,5 @@
-nauarch.rampartlabs.xyz {
-	tls /etc/ssl/cf-origin-rampartlabs.pem /etc/ssl/cf-origin-rampartlabs-key.pem
+nauarch.unitynodes.com {
+	tls /etc/ssl/cf-origin-unitynodes.pem /etc/ssl/cf-origin-unitynodes-key.pem
 	encode zstd gzip
 	header {
 		Strict-Transport-Security "max-age=31536000"

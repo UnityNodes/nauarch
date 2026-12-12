@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-SITE_URL="${SITE_URL:-https://nauarch.rampartlabs.xyz}"
+SITE_URL="${SITE_URL:-https://nauarch.unitynodes.com}"
 REALM="${REALM:-gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6}"
 RPC="${RPC:-https://rpc.onyx.testnets.gno.land:443}"
 CHAIN="${CHAIN:-onyx-1}"
