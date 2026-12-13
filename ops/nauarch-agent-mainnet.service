@@ -1,0 +1,17 @@
+[Unit]
+Description=Nauarch agent and harbour (gno.land mainnet)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nauarch
+WorkingDirectory=/opt/nauarch/agent
+EnvironmentFile=/etc/nauarch/agent-mainnet.env
+ExecStart=/usr/bin/node /opt/nauarch/agent/node_modules/tsx/dist/cli.mjs src/main.ts
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,4 +1,7 @@
+import type { Network } from "./network";
+
 export interface AppConfig {
+  readonly network: Network;
   readonly apiUrl: string;
   readonly rpcUrl: string;
   readonly realm: string;
@@ -40,20 +43,65 @@ function checkUrls(name: string, raw: string | undefined): string {
   return list.map((u) => checkUrl(name, u, false)).join(",");
 }
 
-export function readConfig(env: Record<string, string | undefined>): AppConfig {
-  const realm = (env.VITE_NAUARCH_REALM ?? "").trim();
-  if (!REALM.test(realm)) throw new Error("VITE_NAUARCH_REALM is not a gno.land realm path");
-  const chainId = (env.VITE_GNO_CHAIN_ID ?? "").trim();
-  if (!CHAIN_ID.test(chainId)) throw new Error("VITE_GNO_CHAIN_ID is not set");
+interface EnvNames {
+  readonly realm: string;
+  readonly chainId: string;
+  readonly rpc: string;
+  readonly api: string;
+  readonly explorer: string;
+  readonly gnoweb: string;
+}
+
+const TESTNET_ENV: EnvNames = {
+  realm: "VITE_NAUARCH_REALM",
+  chainId: "VITE_GNO_CHAIN_ID",
+  rpc: "VITE_GNO_RPC_URL",
+  api: "VITE_API_URL",
+  explorer: "VITE_EXPLORER_URL",
+  gnoweb: "VITE_GNOWEB_URL",
+};
+
+const MAINNET_ENV: EnvNames = {
+  realm: "VITE_MAINNET_REALM",
+  chainId: "VITE_MAINNET_CHAIN_ID",
+  rpc: "VITE_MAINNET_RPC_URL",
+  api: "VITE_MAINNET_API_URL",
+  explorer: "VITE_MAINNET_EXPLORER_URL",
+  gnoweb: "VITE_MAINNET_GNOWEB_URL",
+};
+
+function readProfile(env: Record<string, string | undefined>, network: Network, names: EnvNames): AppConfig {
+  const realm = (env[names.realm] ?? "").trim();
+  if (!REALM.test(realm)) throw new Error(`${names.realm} is not a gno.land realm path`);
+  const chainId = (env[names.chainId] ?? "").trim();
+  if (!CHAIN_ID.test(chainId)) throw new Error(`${names.chainId} is not set`);
   return {
-    apiUrl: checkUrl("VITE_API_URL", env.VITE_API_URL, true),
-    rpcUrl: checkUrls("VITE_GNO_RPC_URL", env.VITE_GNO_RPC_URL),
+    network,
+    apiUrl: checkUrl(names.api, env[names.api], true),
+    rpcUrl: checkUrls(names.rpc, env[names.rpc]),
     realm,
     chainId,
-    explorerUrl: checkUrl("VITE_EXPLORER_URL", env.VITE_EXPLORER_URL, true),
-    gnowebUrl: checkUrl("VITE_GNOWEB_URL", env.VITE_GNOWEB_URL, true),
+    explorerUrl: checkUrl(names.explorer, env[names.explorer], true),
+    gnowebUrl: checkUrl(names.gnoweb, env[names.gnoweb], true),
     repoUrl: checkUrl("VITE_REPO_URL", env.VITE_REPO_URL, true),
   };
+}
+
+export function readConfig(env: Record<string, string | undefined>): AppConfig {
+  return readProfile(env, "testnet", TESTNET_ENV);
+}
+
+export interface Networks {
+  readonly testnet: AppConfig;
+  readonly mainnet: AppConfig | null;
+}
+
+export function readNetworks(env: Record<string, string | undefined>): Networks {
+  const testnet = readConfig(env);
+  if (!(env.VITE_MAINNET_REALM ?? "").trim()) return { testnet, mainnet: null };
+  const mainnet = readProfile(env, "mainnet", MAINNET_ENV);
+  if (mainnet.chainId === testnet.chainId) throw new Error("VITE_MAINNET_CHAIN_ID must differ from the testnet chain");
+  return { testnet, mainnet };
 }
 
 export function txLink(cfg: AppConfig, hash: string | null | undefined): string | null {

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { MuteToggle } from "./MuteToggle";
 import { Nav } from "./Nav";
+import { NetworkSwitch } from "./NetworkSwitch";
 
 interface SiteHeaderProps {
   readonly tools?: ReactNode;
@@ -24,7 +25,8 @@ export function SiteHeader({ tools = null, overlay = false }: SiteHeaderProps) {
         {tools && (
           <div className="pointer-events-auto col-span-2 row-start-3 flex flex-wrap items-center justify-center gap-2 md:col-span-1 md:col-start-3 md:row-start-1 md:justify-end short:col-span-1 short:col-start-3 short:row-start-1 short:flex-nowrap short:justify-end">{tools}</div>
         )}
-        <div className="pointer-events-auto col-start-2 row-start-1 justify-self-end md:col-start-4 short:col-start-4">
+        <div className="pointer-events-auto col-start-2 row-start-1 justify-self-end md:col-start-4 short:col-start-4 flex items-center gap-2">
+          <NetworkSwitch />
           <MuteToggle />
         </div>
       </div>

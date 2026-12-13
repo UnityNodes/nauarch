@@ -17,7 +17,7 @@
 <p align="center">
   <img alt="gno.land onyx-1 testnet" src="https://img.shields.io/badge/gno.land-onyx--1%20testnet-0b7285">
   <img alt="Realm tests" src="https://img.shields.io/badge/realm%20tests-36%20passing-2f9e44">
-  <img alt="Web tests" src="https://img.shields.io/badge/web%20tests-390%20passing-2f9e44">
+  <img alt="Web tests" src="https://img.shields.io/badge/web%20tests-400%20passing-2f9e44">
   <img alt="Agent tests" src="https://img.shields.io/badge/agent%20tests-34%20passing-2f9e44">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-495057">
 </p>
@@ -131,13 +131,15 @@ For a local harbour, set `HARBOUR_ORIGINS=http://localhost:5173` and leave `HARB
 
 `ops/` has the production setup: a static Caddy site with `/api` proxied to the harbour, a systemd unit for the agent, and `deploy-site.sh`.
 
+**Testnet and mainnet.** One site plays the same realm code on either network, and a switch in the header picks one. Each network has its own agent and harbour: the testnet one on `/api`, the mainnet one on `/mainnet/api` (`ops/nauarch-agent-mainnet.service`, `ops/agent-mainnet.env.example`). `MAINNET_REALM=gno.land/r/<deployer>/nauarch/v7 ops/deploy-site.sh` builds the site with both; without `MAINNET_REALM` there is no switch. Guest keys and saved boards are kept apart per network. While the mainnet package waits for the Gno team to enable it, the mainnet side says so and sends players to testnet.
+
 ## Tests
 
 | Part | Tests | Covers |
 |---|---|---|
 | Realm | 31 + 5 for `seabed` | full battles with proofs, lying answers, turn and seat rules, fleet legality, timeouts, concessions, the captain ladder, bounty and stake, the ledger, relic claims and payments, soulbound transfers, medals, bounties and season podiums |
 | Agent | 34 | the brain, aiming, harbour limits, proofs and duel chat |
-| Web | 390 | realm calls, proof verification, Adena, relics, seasons and placement |
+| Web | 400 | realm calls, proof verification, Adena, relics, seasons, placement and the network switch |
 
 ## Limits, said plainly
 

@@ -1,12 +1,13 @@
 import { PerfPanel } from "@/perf/PerfPanel";
-import { Anchor } from "lucide-react";
-import { lazy, Suspense, useEffect, useSyncExternalStore } from "react";
+import { Anchor, ExternalLink } from "lucide-react";
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Shipwreck } from "@/ui/Shipwreck";
 import { Shell } from "@/ui/Shell";
 import "@/lib/musicBox";
 import { canonicalPath, captureLinks, currentRoute, isKnownPath, pageKey, subscribeRoute } from "@/lib/router";
-import { readConfig, type AppConfig } from "@/lib/config";
+import { readNetworks, realmLink, type AppConfig } from "@/lib/config";
+import { activeNetwork, chooseNetwork, probeRealm, type RealmState } from "@/lib/network";
 
 const AdmiraltyPage = lazy(() => import("@/pages/AdmiraltyPage").then((m) => ({ default: m.AdmiraltyPage })));
 const FleetPage = lazy(() => import("@/pages/FleetPage").then((m) => ({ default: m.FleetPage })));
@@ -62,7 +63,8 @@ export function App() {
 
 function loadConfig(): AppConfig | Error {
   try {
-    return readConfig(import.meta.env as Record<string, string | undefined>);
+    const networks = readNetworks(import.meta.env as Record<string, string | undefined>);
+    return activeNetwork() === "mainnet" && networks.mainnet ? networks.mainnet : networks.testnet;
   } catch (err) {
     return err instanceof Error ? err : new Error("bad configuration");
   }
@@ -73,6 +75,44 @@ const CONFIG = loadConfig();
 function Routes() {
   const cfg = CONFIG;
   if (cfg instanceof Error) return <Shell title="Harbour closed" text={`Configuration error: ${cfg.message}`} />;
+  if (cfg.network === "mainnet") return <MainnetGate cfg={cfg} />;
+  return <Pages cfg={cfg} />;
+}
+
+function MainnetGate({ cfg }: { readonly cfg: AppConfig }) {
+  const [state, setState] = useState<RealmState | null>(null);
+  useEffect(() => {
+    let live = true;
+    void probeRealm(cfg.rpcUrl, cfg.realm).then((s) => live && setState(s));
+    return () => {
+      live = false;
+    };
+  }, [cfg]);
+  if (state === null) return <Shell title="Nauarch" text="Raising the mainnet charts…" />;
+  if (state !== "waiting") return <Pages cfg={cfg} />;
+  const href = realmLink(cfg);
+  return (
+    <Shell
+      title="Mainnet is on its way"
+      text="Nauarch is deployed to Gno.land mainnet and waits for the Gno team to enable the package. Until then the same game runs on testnet."
+    >
+      <Button variant="brass" onClick={() => chooseNetwork("testnet")}>
+        <Anchor aria-hidden />
+        Play on testnet
+      </Button>
+      {href && (
+        <Button asChild variant="glass">
+          <a href={href} target="_blank" rel="noreferrer">
+            <ExternalLink aria-hidden />
+            See the realm on gno.land
+          </a>
+        </Button>
+      )}
+    </Shell>
+  );
+}
+
+function Pages({ cfg }: { readonly cfg: AppConfig }) {
   const path = canonicalPath(window.location.pathname);
   const verify = /^\/verify\/(\d{1,15})$/.exec(path);
   if (verify) return <VerifyPage cfg={cfg} gameId={Number(verify[1])} />;

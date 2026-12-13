@@ -15,8 +15,9 @@ function origin(raw: string | undefined): string | null {
 
 function contentSecurityPolicy(mode: string): Plugin {
   const env = loadEnv(mode, process.cwd(), "VITE_");
-  const rpcs = (env.VITE_GNO_RPC_URL ?? "").split(",").map((u) => origin(u.trim()));
-  const connect = [...new Set(["'self'", "blob:", "data:", ...rpcs, origin(env.VITE_API_URL)].filter(Boolean))].join(" ");
+  const rpcs = [env.VITE_GNO_RPC_URL, env.VITE_MAINNET_RPC_URL].flatMap((list) => (list ?? "").split(",")).map((u) => origin(u.trim()));
+  const apis = [env.VITE_API_URL, env.VITE_MAINNET_API_URL].map((u) => origin(u));
+  const connect = [...new Set(["'self'", "blob:", "data:", ...rpcs, ...apis].filter(Boolean))].join(" ");
   const policy = [
     "default-src 'self'",
     "script-src 'self' 'wasm-unsafe-eval'",

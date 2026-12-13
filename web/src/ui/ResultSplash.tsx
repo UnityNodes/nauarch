@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Outcome } from "@/game/engine";
+import { activeNetwork, storageKey } from "@/lib/network";
 import { cn } from "@/lib/utils";
 
 const HOLD_MS = 4200;
@@ -36,7 +37,7 @@ export function resultLine(outcome: "won" | "lost", reason: string | null, oppon
 }
 
 function seenKey(gameId: number): string {
-  return `nauarch.splash.${gameId}`;
+  return storageKey(activeNetwork(), `nauarch.splash.${gameId}`);
 }
 
 function alreadyShown(gameId: number): boolean {

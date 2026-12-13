@@ -1,3 +1,5 @@
+import { activeNetwork, storageKey } from "./network";
+
 export interface KeyValue {
   get(key: string): string | null;
   set(key: string, value: string): void;
@@ -8,17 +10,17 @@ export function browserStorage(): KeyValue {
   return {
     get(key) {
       try {
-        return window.localStorage.getItem(key);
+        return window.localStorage.getItem(storageKey(activeNetwork(), key));
       } catch {
         return null;
       }
     },
     set(key, value) {
-      window.localStorage.setItem(key, value);
+      window.localStorage.setItem(storageKey(activeNetwork(), key), value);
     },
     remove(key) {
       try {
-        window.localStorage.removeItem(key);
+        window.localStorage.removeItem(storageKey(activeNetwork(), key));
       } catch {
         return;
       }

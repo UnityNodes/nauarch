@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import type { HarbourStats } from "@/game/useHarbour";
 import { hottest } from "@/lib/heat";
 import { cellName } from "@/lib/utils";
+import { NetworkSwitch } from "./NetworkSwitch";
 import { WalletSwitch } from "./WalletSwitch";
 
 interface LandingProps {
@@ -51,6 +52,7 @@ export function Landing({ stats, ready, onEnter }: LandingProps) {
             <ShieldCheck className="size-4 text-ok" aria-hidden />
             How to check it is fair
           </a>
+          <NetworkSwitch />
         </div>
         <WalletSwitch className="max-sm:order-last max-sm:pb-3" />
       </div>
