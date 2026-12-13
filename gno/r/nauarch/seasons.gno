@@ -38,6 +38,10 @@ type Standing struct {
 	Bounties  int
 	Battles   int
 	FirstSeen int64
+
+	PrizePoints int
+	PrizeWins   int
+	PrizeAt     int64
 }
 
 type Season struct {
@@ -46,6 +50,7 @@ type Season struct {
 	ByXP      []*Standing
 	ByDuels   []*Standing
 	Claimed   avl.Tree
+	ByPrize   []*Standing
 }
 
 type DailyBounty struct {
@@ -284,7 +289,7 @@ func SeasonJSON(n int) string {
 	}
 	return `{"season":` + strconv.Itoa(n) + `,"current":` + strconv.Itoa(seasonNow()) + `,"height":` + strconv.FormatInt(now(), 10) +
 		`,"starts_at":` + strconv.FormatInt(start, 10) + `,"ends_at":` + strconv.FormatInt(start+DaysPerSeason*BlocksPerDay, 10) +
-		`,"podium":["` + strings.Join(PodiumSkins[:], `","`) + `"],"by_xp":` + xp + `,"by_duels":` + duels + `,"claimed":[` + strings.Join(claimed, ",") + `]}`
+		`,"podium":["` + strings.Join(PodiumSkins[:], `","`) + `"],"by_xp":` + xp + `,"by_duels":` + duels + `,"claimed":[` + strings.Join(claimed, ",") + `]` + prizeJSON(n) + `}`
 }
 
 func BountiesJSON(addr address) string {
@@ -313,6 +318,7 @@ func renderSeason(n int) string {
 		state = "closed"
 	}
 	sb.WriteString("# Season " + strconv.Itoa(n) + "\n\n" + state + ". A season is " + strconv.Itoa(DaysPerSeason) + " days of " + strconv.Itoa(BlocksPerDay) + " blocks. The top three by XP take the season's gold, silver and bronze colours as GRC721 skins.\n\n")
+	sb.WriteString(prizeLine(n))
 	s, ok := findSeason(n)
 	if n < firstSeason {
 		sb.WriteString("This realm went live in season " + strconv.Itoa(firstSeason) + ", so nothing was fought in this one.\n\n")

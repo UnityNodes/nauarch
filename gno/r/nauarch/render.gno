@@ -326,7 +326,7 @@ func renderCaptain(c *Captain) string {
 	sb.WriteString(ufmt.Sprintf("# %s\n\n**%s**, commands a %s\n\n", name(c.Addr), Ranks[r].Title, Ranks[r].Ship))
 	sb.WriteString(image(towerSVG(c.Wins), ufmt.Sprintf("Watchtower with %d floors", drawnFloors(c.Wins))))
 	sb.WriteString(ufmt.Sprintf("\n\nEvery scored win adds a floor to the captain's watchtower: %d so far%s.\n\n", c.Wins, towerCap(c.Wins)))
-	sb.WriteString(ufmt.Sprintf("| XP | Wins | Losses | Battles | Gold |\n|---|---|---|---|---|\n| %d | %d | %d | %d | %d |\n\n", c.XP, c.Wins, c.Losses, c.Battles, Gold.BalanceOf(c.Addr)))
+	sb.WriteString(ufmt.Sprintf("| XP | Wins | Losses | Battles | Gold |\n|---|---|---|---|---|\n| %d | %d | %d | %d | %d |\n\n", c.XP, c.Wins, c.Losses, c.Battles, gold.BalanceOf(c.Addr)))
 	if r+1 < len(Ranks) {
 		sb.WriteString(ufmt.Sprintf("Next rank: %s at %d XP.\n\n", Ranks[r+1].Title, Ranks[r+1].MinXP))
 	}

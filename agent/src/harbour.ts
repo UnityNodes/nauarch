@@ -171,7 +171,8 @@ export class Harbour {
     } catch (err) {
       const status = err instanceof HttpError ? err.status : 500;
       if (status >= 500) this.#o.log(`harbour ${req.method} ${req.url}: ${err instanceof Error ? err.message : String(err)}`);
-      send(res, status, { error: status >= 500 ? "the harbour hit a squall, try again" : (err as Error).message });
+      const upstream = status >= 500 && /\b50[234]\b|timed? ?out|ECONN|fetch failed|socket/i.test(err instanceof Error ? err.message : String(err));
+      send(res, upstream ? 503 : status, { error: upstream ? "the gno.land testnet is not answering right now, try again in a minute" : status >= 500 ? "the harbour hit a squall, try again" : (err as Error).message });
     }
   }
 

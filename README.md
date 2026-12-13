@@ -16,8 +16,8 @@
 
 <p align="center">
   <img alt="gno.land onyx-1 testnet" src="https://img.shields.io/badge/gno.land-onyx--1%20testnet-0b7285">
-  <img alt="Realm tests" src="https://img.shields.io/badge/realm%20tests-31%20passing-2f9e44">
-  <img alt="Web tests" src="https://img.shields.io/badge/web%20tests-387%20passing-2f9e44">
+  <img alt="Realm tests" src="https://img.shields.io/badge/realm%20tests-36%20passing-2f9e44">
+  <img alt="Web tests" src="https://img.shields.io/badge/web%20tests-390%20passing-2f9e44">
   <img alt="Agent tests" src="https://img.shields.io/badge/agent%20tests-34%20passing-2f9e44">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-495057">
 </p>
@@ -40,6 +40,8 @@ He also learns. One legal fleet per captain per day, revealed after a battle of 
 </table>
 
 <sub>The stills and the trailer were recorded on an earlier deployment of the realm, whose Admiralty map already held captains' boards. The live realm (`nauarch/v6`) started fresh, so its map fills as battles are fought.</sub>
+
+<sub>This repository is `nauarch/v7`: v6 plus the GNOT season prize and gold kept private to the realm. v7 is deployed on onyx and waits for the testnet package checker to enable it; until then the site and the links below run v6, where gold is still a registered GRC20 and skin sales go to the harbour purse.</sub>
 
 ## Try it in two minutes
 
@@ -75,14 +77,15 @@ browser (guest key or Adena)            Nauarch agent (gnomcp)
 - **Hidden information without a trusted server.** Both boards are sealed as Merkle roots before the first shot. An answer that does not match its proof is rejected (`ErrLie`). At the end the boards are opened and checked: the winner must reveal a legal fleet to keep the win, or the win passes to the other side, even if that side's own revealed fleet was illegal. The web client opens a captain's board either way while the game is open, and the Nauarch's agent opens his in every battle, won or lost, so both fleets are checked on chain. Timeouts are enforced in blocks: a side that stops playing loses, or the battle ends unscored before 20 shots.
 - **The Nauarch is a player, not the referee.** He has his own address, his own sealed board and the same rules. On the live deployment his moves are `gno_call`s made through [gnomcp](https://github.com/gnoverse/gno-mcp) v0.13.1 with his agent key, and the agent checks at startup that gnomcp signs as the Nauarch. Without a gnomcp profile it signs directly with its own key.
 - **He learns from proven boards only.** When a captain reveals a legal fleet after a battle of 20 shots or more against him, it is added to the Admiralty heat map with the captain's first shots (one board per captain per day), and every such board updates that captain's profile in `ledger.gno`. His aim scores cells by where your remaining ships can still fit, then weighs the map and your own habits by who you face: Lieutenant Brack uses neither, Commodore Hale the map, Vice-Admiral Sorn and the Nauarch both. Sorn and the Nauarch also hide their fleets away from where captains fire and open most.
-- **Gold is a GRC20.** `NAUGOLD` is registered in `grc20reg`. Every captain starts with 100. The Nauarch's side is a ladder of four commanders: Lieutenant Brack, Commodore Hale, Vice-Admiral Sorn and the Nauarch himself, each unlocked by beating the one below. A battle costs an entry into escrow (2 to 10 gold up the ladder, more while his treasury is low, never more than you hold), and any win in a battle that counts pays a bounty of 5% of his treasury, capped at 8, 16, 30 and 50. Duels between captains cost no entry.
+- **Gold is in-game only.** `NAUGOLD` is a GRC20 ledger private to the realm: no transfer call, no registry entry, so it cannot be traded and has no GNOT value. Every captain starts with 100. The Nauarch's side is a ladder of four commanders: Lieutenant Brack, Commodore Hale, Vice-Admiral Sorn and the Nauarch himself, each unlocked by beating the one below. A battle costs an entry into escrow (2 to 10 gold up the ladder, more while his treasury is low, never more than you hold), and any win in a battle that counts pays a bounty of 5% of his treasury, capped at 8, 16, 30 and 50. Duels between captains cost no entry.
 - **Relics are a GRC721.** The collection `Nauarch Relics` (`p/nt/grc721`) holds:
   - a flagship bound to its captain, which gains a mast with every rank;
-  - ten skins: three free, four unlocked by rank, three sold for testnet GNOT that goes to the harbour purse;
+  - ten skins: three free, four unlocked by rank, three sold for testnet GNOT, half to the harbour purse and half to the season prize fund;
   - five battle medals, each linked to the proven battle that won it, and a Smuggler medal for finding the hidden cove;
   - season colours for the top three of every week.
 
   Relics change how a ship looks and nothing about how it plays.
+- **A GNOT prize without stakes.** Nobody stakes GNOT to play. A season's prize is fixed by the owner before the season starts, from a fund fed by deposits and by half of every skin sale, and cannot be changed or withdrawn once the season is on. `PaySeasonPrize`, callable by anyone after the season, splits it 50/30/20 among the top three by prize points: the XP of each win against the Nauarch's side with a fleet the realm proved legal, times the rung. Three such wins are needed, duels and losses earn none, each captain gets ten challenges a day, and unclaimed places return to the fund.
 - **Seasons and bounties.** A season is 7 days of 24,000 blocks each. Season XP and duel wins are ranked on chain. Three daily bounties, such as "sink a fleet with at least 45% of shots on target", pay 25 XP and 10 gold from the Nauarch's treasury (the gold only while the treasury holds it) when a win by sinking the fleet, in a battle of 20 shots or more, meets them.
 - **Wallets.** The default is a guest key in the browser, fuelled by the harbour with per-address and per-IP limits. **Connect Adena** signs the same calls through `adena.DoContract`, so relics live in your own wallet.
 
@@ -106,7 +109,7 @@ You need the gno v1.8 toolchain (`gno`, `gnokey`, `gnodev`) and Node 22.
 
 ```sh
 cd gno && gno test ./r/nauarch/ ./p/seabed/
-cd gno && gnodev local -paths gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6
+cd gno && gnodev local -paths gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v7
 ```
 
 **Agent and harbour.** The env variables are listed in `ops/agent.env.example`; keys are read from files, never from the repo.
@@ -120,7 +123,7 @@ cd agent && npm ci && npm test && npm start
 ```sh
 cd web && npm ci && npm test
 VITE_GNO_RPC_URL=http://127.0.0.1:26657 VITE_GNO_CHAIN_ID=dev \
-VITE_NAUARCH_REALM=gno.land/r/<deployer>/nauarch/v6 VITE_API_URL=http://localhost:8792 \
+VITE_NAUARCH_REALM=gno.land/r/<deployer>/nauarch/v7 VITE_API_URL=http://localhost:8792 \
 VITE_SITE_URL=http://localhost:5173 npm run dev
 ```
 
@@ -132,9 +135,9 @@ For a local harbour, set `HARBOUR_ORIGINS=http://localhost:5173` and leave `HARB
 
 | Part | Tests | Covers |
 |---|---|---|
-| Realm | 26 + 5 for `seabed` | full battles with proofs, lying answers, turn and seat rules, fleet legality, timeouts, concessions, the captain ladder, bounty and stake, the ledger, relic claims and payments, soulbound transfers, medals, bounties and season podiums |
+| Realm | 31 + 5 for `seabed` | full battles with proofs, lying answers, turn and seat rules, fleet legality, timeouts, concessions, the captain ladder, bounty and stake, the ledger, relic claims and payments, soulbound transfers, medals, bounties and season podiums |
 | Agent | 34 | the brain, aiming, harbour limits, proofs and duel chat |
-| Web | 387 | realm calls, proof verification, Adena, relics, seasons and placement |
+| Web | 390 | realm calls, proof verification, Adena, relics, seasons and placement |
 
 ## Limits, said plainly
 

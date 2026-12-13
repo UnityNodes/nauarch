@@ -104,6 +104,7 @@ describe("outcome and errors", () => {
     expect(friendlyError("invalid sequence: expected 5, got 4")).toMatch(/another tab/);
     expect(friendlyError("out of gas in location: CPUCycles")).toMatch(/ran out of gas/);
     expect(friendlyError("Adena refused to send that move.")).toMatch(/wallet declined/);
+    expect(friendlyError("nauarch: you have used today's challenges against his side, come back tomorrow")).toMatch(/ten challenges/);
     expect(friendlyError("weird")).toBe("The realm refused that move.");
     expect(friendlyError(undefined)).toMatch(/wrong/);
   });

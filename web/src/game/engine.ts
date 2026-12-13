@@ -90,6 +90,7 @@ const FRIENDLY: ReadonlyArray<readonly [RegExp, string]> = [
   [/invite key or signature is not valid/, "This invite link is not valid. Ask your friend for a fresh one."],
   [/no such battle/, "That battle no longer exists. The duel may have been cancelled."],
   [/beat the captain below first/, "Beat the captain below first to face this one."],
+  [/used today's challenges/, "You have used today's ten challenges against his side. Duels are still open; come back tomorrow."],
   [/the shop opens once/, "The shop is not open yet. Try again later."],
   [/battle is not open to join/, "Someone has already taken this duel."],
   [/cannot join your own battle/, "This is your own invite: send it to a friend."],

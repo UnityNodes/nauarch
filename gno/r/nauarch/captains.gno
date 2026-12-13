@@ -8,7 +8,6 @@ import (
 
 	"gno.land/p/nt/avl/v0"
 	"gno.land/p/nt/grc20/v0"
-	"gno.land/r/nt/grc20reg/v0"
 )
 
 const (
@@ -47,10 +46,12 @@ type Captain struct {
 	NauarchWins int
 	Ladder      int
 	Skin        string
+	FightDay    int64
+	Fights      int
 }
 
 var (
-	Gold     *grc20.Token
+	gold     *grc20.Token
 	treasury *grc20.PrivateLedger
 	captains avl.Tree
 	home     string
@@ -60,8 +61,7 @@ func init(cur realm) {
 	initNauarch(cur)
 	initRelics(cur)
 	home = strings.TrimPrefix(cur.PkgPath(), "gno.land")
-	Gold, treasury = grc20.NewToken("Nauarch Gold", "NAUGOLD", 0, 0, cur)
-	grc20reg.Register(cross(cur), Gold, "")
+	gold, treasury = grc20.NewToken("Nauarch Gold", "NAUGOLD", 0, 0, cur)
 }
 
 func captainOf(addr address) (*Captain, bool) {
@@ -129,6 +129,9 @@ func settle(b *Battle) {
 			xp += XPWin
 		}
 		award(c.Addr, xp)
+		if i == 0 && i == b.Winner {
+			prizeCredit(b, c.Addr, xp)
+		}
 	}
 }
 

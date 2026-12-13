@@ -148,7 +148,7 @@ func TestFullBattleWithProofs(cur realm, t *testing.T) {
 	if cb.Wins != 1 || cb.XP != FleetCells*XPHit+XPWin+bountyCount(battle, 1)*BountyXP || ca.Losses != 1 || ca.XP != 0 {
 		t.Fatalf("records wrong: bob wins=%d xp=%d, alice losses=%d xp=%d", cb.Wins, cb.XP, ca.Losses, ca.XP)
 	}
-	if Gold.BalanceOf(alice) != StartGold || Gold.BalanceOf(bob) != StartGold {
+	if gold.BalanceOf(alice) != StartGold || gold.BalanceOf(bob) != StartGold {
 		t.Fatal("every captain starts with gold")
 	}
 	page := Render("battle/" + strconv.Itoa(id))
@@ -436,7 +436,7 @@ func TestNauarchBattlePaysTheBounty(cur realm, t *testing.T) {
 	dave := testutils.TestAddress("dave")
 	testing.SetRealm(testing.NewUserRealm(dave))
 	id := ChallengeNauarch(cross(cur), p.root(), 0)
-	if Gold.BalanceOf(dave) != StartGold-TierEntry(0) || !strings.Contains(NauarchJobs(), strconv.Itoa(id)+" 0 ") {
+	if gold.BalanceOf(dave) != StartGold-TierEntry(0) || !strings.Contains(NauarchJobs(), strconv.Itoa(id)+" 0 ") {
 		t.Fatal("the entry fee goes to escrow and the battle waits for the Nauarch")
 	}
 	if page := Render("battle/" + strconv.Itoa(id)); strings.Contains(page, "Empty seat") || !strings.Contains(page, "Lieutenant Brack") {
@@ -465,8 +465,8 @@ func TestNauarchBattlePaysTheBounty(cur realm, t *testing.T) {
 		t.Fatal("dave sank the Nauarch and proved his fleet")
 	}
 	extra := int64(bountyCount(b, 0) * BountyGold)
-	if Gold.BalanceOf(dave) != StartGold+Tiers[0].Cap+extra || Treasury() != treasuryBefore-Tiers[0].Cap-extra {
-		t.Fatalf("stake back plus bounty: dave %d treasury %d", Gold.BalanceOf(dave), Treasury())
+	if gold.BalanceOf(dave) != StartGold+Tiers[0].Cap+extra || Treasury() != treasuryBefore-Tiers[0].Cap-extra {
+		t.Fatalf("stake back plus bounty: dave %d treasury %d", gold.BalanceOf(dave), Treasury())
 	}
 	if LadderOf(dave) != 1 || !strings.Contains(PlayerJSON(dave), `"ladder":1`) || !strings.Contains(GameJSON(id), `"tier":0`) {
 		t.Fatal("beating the lieutenant opens the commodore")
@@ -528,7 +528,7 @@ func TestNauarchWinTakesTheStake(cur realm, t *testing.T) {
 	before := Treasury()
 	testing.SetRealm(testing.NewUserRealm(navy))
 	Reveal(cross(cur), id, n.cellsText(), n.saltsHex())
-	if b.Winner != 1 || Treasury() != before+TierEntry(0) || Gold.BalanceOf(erin) != StartGold-TierEntry(0) || LadderOf(erin) != 0 {
+	if b.Winner != 1 || Treasury() != before+TierEntry(0) || gold.BalanceOf(erin) != StartGold-TierEntry(0) || LadderOf(erin) != 0 {
 		t.Fatal("the Nauarch keeps the stake when he wins")
 	}
 	testing.SetRealm(testing.NewUserRealm(erin))
@@ -552,7 +552,7 @@ func TestNauarchNoShowRefunds(cur realm, t *testing.T) {
 	id := ChallengeNauarch(cross(cur), fleet(0).root(), 0)
 	testing.SkipHeights(LobbyTimeout + 1)
 	ClaimTimeout(cross(cur), id)
-	if Gold.BalanceOf(frank) != StartGold {
+	if gold.BalanceOf(frank) != StartGold {
 		t.Fatal("a challenge the Nauarch never took is refunded")
 	}
 }

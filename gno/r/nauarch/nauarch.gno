@@ -95,7 +95,7 @@ func Treasury() int64 {
 	if nauarch == "" {
 		return 0
 	}
-	return Gold.BalanceOf(nauarch)
+	return gold.BalanceOf(nauarch)
 }
 
 func baseEntry() int64 {
@@ -155,7 +155,7 @@ func ChallengeNauarch(cur realm, rootHex string, tier int) int {
 	if captain == nauarch {
 		panic(ErrSelfBattle)
 	}
-	enlist(captain, now())
+	countFight(enlist(captain, now()))
 	if tier > LadderOf(captain) {
 		panic(ErrTierLocked)
 	}
@@ -164,7 +164,7 @@ func ChallengeNauarch(cur realm, rootHex string, tier int) int {
 	b.VsNauarch = true
 	b.Tier = tier
 	stake := TierEntry(tier)
-	if have := Gold.BalanceOf(captain); stake > have {
+	if have := gold.BalanceOf(captain); stake > have {
 		stake = have
 	}
 	if stake > 0 {

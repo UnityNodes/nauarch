@@ -157,6 +157,7 @@ func after(b *Battle, decided bool) {
 	case b.Status == Cancelled:
 		track(b)
 		payout(b)
+		returnFight(b)
 		battles.Remove(key(b.ID))
 		emit("BattleCancelled", b)
 	case b.Status == Revealing:

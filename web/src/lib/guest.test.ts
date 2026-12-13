@@ -106,6 +106,8 @@ describe("guest", () => {
     await expect(ensureGuest(memoryStorage(), "", balances(0), f, noWait)).rejects.toMatchObject({ retryable: true, message: /too many new captains/ });
     await expect(ensureGuest(memoryStorage(), "", balances(0), down, noWait)).rejects.toMatchObject({ retryable: true, message: /unreachable/ });
     await expect(ensureGuest(memoryStorage(), "", balances(0), refused, noWait)).rejects.toBeInstanceOf(GuestError);
+    const gateway = vi.fn(async () => new Response("<html>502</html>", { status: 502 }));
+    await expect(ensureGuest(memoryStorage(), "", balances(0), gateway, noWait)).rejects.toMatchObject({ retryable: true, message: /not answering right now/ });
     await expect(ensureGuest(memoryStorage(), "", balances(0), refused, noWait)).rejects.toMatchObject({ retryable: false });
   });
 

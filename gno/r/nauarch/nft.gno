@@ -234,7 +234,7 @@ func paid(cur realm) int64 {
 	var total int64
 	for _, coin := range unsafe.OriginSend() {
 		if coin.Denom != "ugnot" {
-			panic(ErrSkinPrice)
+			panic(ErrOnlyUgnot)
 		}
 		total += coin.Amount
 	}
@@ -275,8 +275,10 @@ func ClaimSkin(cur realm, name string) string {
 	tid := "skin/" + name + "/" + strconv.Itoa(serial)
 	mint(addr, tid)
 	if s.Price > 0 {
+		toFund := s.Price * SkinFundPct / 100
+		prizeFund += toFund
 		bank := banker.NewBanker(banker.BankerTypeRealmSend, cur)
-		bank.SendCoins(cur.Address(), harbour, chain.Coins{chain.NewCoin("ugnot", s.Price)})
+		bank.SendCoins(cur.Address(), harbour, chain.Coins{chain.NewCoin("ugnot", s.Price-toFund)})
 	}
 	chain.Emit("SkinClaimed", "captain", addr.String(), "skin", name, "token", tid, "paid", strconv.FormatInt(s.Price, 10))
 	return tid

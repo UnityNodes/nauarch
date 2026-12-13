@@ -9,7 +9,9 @@ export interface Standing {
   readonly battles: number;
 }
 
-export interface SeasonView {
+import type { PrizeFields } from "./prize";
+
+export interface SeasonView extends PrizeFields {
   readonly season: number;
   readonly current: number;
   readonly height: number;

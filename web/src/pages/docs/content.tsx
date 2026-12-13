@@ -162,7 +162,7 @@ export function sections(l: Live): Section[] {
       short: "Gold and treasury",
       body: (
         <>
-          <p>Gold is a GRC20 token issued by the realm (<code>NAUGOLD</code>) and listed in the gno.land token registry. Every captain starts with {v(l.startGold)}. The Nauarch keeps a treasury, and prices move with it by formula, with nobody tuning them by hand.</p>
+          <p>Gold (<code>NAUGOLD</code>) is a GRC20 ledger the realm keeps to itself: there is no transfer call and no registry entry, so it cannot be traded and is worth nothing outside the game. Every captain starts with {v(l.startGold)}. The Nauarch keeps a treasury, and prices move with it by formula, with nobody tuning them by hand.</p>
           <Rows
             rows={[
               ["Rule", "Formula", "Right now"],
@@ -204,7 +204,7 @@ export function sections(l: Live): Section[] {
           <p>Your rank lives in the realm. Flagships, skins and medals are GRC721 tokens of one collection, Nauarch Relics, minted by the realm and drawn by its <code>Render()</code> as SVG.</p>
           <ul>
             <li><b>Flagship.</b> Launch it once on Your fleet. It is bound to you and gains a mast with every rank.</li>
-            <li><b>Skins.</b> Three are free, four unlock with rank, and Kraken, Ember and Abyss cost 1, 2 and 5 testnet GNOT, paid to the harbour purse that fuels new captains. Skins can be given to another captain with the realm's <code>GiveRelic</code> call. The one you fly is recorded on chain, so a duel opponent sees it.</li>
+            <li><b>Skins.</b> Three are free, four unlock with rank, and Kraken, Ember and Abyss cost 1, 2 and 5 GNOT: half goes to the season prize fund and half to the harbour purse that fuels new captains. Skins can be given to another captain with the realm's <code>GiveRelic</code> call. The one you fly is recorded on chain, so a duel opponent sees it.</li>
             <li><b>Medals.</b> Bounty hunter, Clean water, Sniper, Lighthouse douser and Unbroken line are battle medals: the realm records one when a proven battle that sank a fleet earns it, and its token links back to that battle. The Smuggler medal goes to whoever finds the hidden cove on the chart. Medals are bound to you.</li>
           </ul>
           <p>No relic changes a shot, a proof or a payout.</p>
@@ -221,6 +221,7 @@ export function sections(l: Live): Section[] {
           <li>When a season closes, its top three can take gold, silver and bronze colours: skins that exist only for that podium and carry the season number.</li>
           <li>Three daily missions are posted each day, chosen by the realm from the day number (the realm calls them bounties). Win a battle of {v(l.scoredShots)} shots or more that sinks a fleet and meets one, and the realm pays 25 XP and 10 gold from the Nauarch's treasury (the gold only while the treasury holds it), once per mission per day.</li>
           <li>The duel league ranks the season by wins against other captains.</li>
+          <li><b>GNOT prize.</b> A season can carry a prize in GNOT. Its amount is fixed by the realm owner before the season starts, out of a fund that anyone can add to and that half of every skin sale feeds, and it cannot be changed or withdrawn once the season is on. It is split 50/30/20 among the top three by prize points: the XP of each win against the Nauarch's side with a fleet the realm proved legal, times the rung (1 to 4). A captain needs three such wins. Duels and losses earn no points, you never stake GNOT to play, and each captain can challenge his side ten times a day. After the season anyone can call <code>PaySeasonPrize</code>; a place nobody takes goes back to the fund.</li>
           <li>The season table is on the Captains page and in gnoweb under <code>:season</code>; the day's missions are on the Play screen before a battle.</li>
         </ul>
       ),

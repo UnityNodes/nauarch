@@ -189,7 +189,7 @@ func PlayerJSON(addr address) string {
 	if r+1 < len(Ranks) {
 		next = strconv.Itoa(Ranks[r+1].MinXP)
 	}
-	return `{"account_id":` + q(addr.String()) + `,"nickname":` + qn(c.Nick) + `,"display_name":` + q(name(addr)) + `,"gold":` + q(strconv.FormatInt(Gold.BalanceOf(addr), 10)) +
+	return `{"account_id":` + q(addr.String()) + `,"nickname":` + qn(c.Nick) + `,"display_name":` + q(name(addr)) + `,"gold":` + q(strconv.FormatInt(gold.BalanceOf(addr), 10)) +
 		`,"wins":` + strconv.Itoa(c.Wins) + `,"losses":` + strconv.Itoa(c.Losses) + `,"battles":` + strconv.Itoa(c.Battles) +
 		`,"xp":` + strconv.Itoa(c.XP) + `,"rank":` + q(Ranks[r].Title) + `,"class":` + q(Ranks[r].Ship) + `,"next_rank_xp":` + next +
 		`,"tower":` + strconv.Itoa(c.Wins) + `,"active":` + strconv.Itoa(ActiveBattleOf(addr)) + `,"skin":` + qn(equipped(c)) + `,"ladder":` + strconv.Itoa(c.Ladder) + `}`
@@ -257,7 +257,7 @@ func CaptainsJSON(offset int, limit int) string {
 		n++
 		sb.WriteString(`{"account":` + q(c.Addr.String()) + `,"name":` + q(name(c.Addr)) + `,"rank":` + q(Ranks[r].Title) + `,"class":` + q(Ranks[r].Ship) +
 			`,"xp":` + strconv.Itoa(c.XP) + `,"wins":` + strconv.Itoa(c.Wins) + `,"losses":` + strconv.Itoa(c.Losses) + `,"battles":` + strconv.Itoa(c.Battles) +
-			`,"gold":` + q(strconv.FormatInt(Gold.BalanceOf(c.Addr), 10)) + `,"nauarch":` + strconv.FormatBool(c.Addr == nauarch) + `}`)
+			`,"gold":` + q(strconv.FormatInt(gold.BalanceOf(c.Addr), 10)) + `,"nauarch":` + strconv.FormatBool(c.Addr == nauarch) + `}`)
 		return false
 	})
 	sb.WriteString("]}")

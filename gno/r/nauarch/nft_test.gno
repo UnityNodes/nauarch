@@ -73,14 +73,18 @@ func TestBoughtSkinPaysTheHarbour(cur realm, t *testing.T) {
 	uassert.AbortsWithMessage(t, cur, ErrSkinPrice.Error(), func() { ClaimSkin(cross(cur), "kraken") })
 	testing.IssueCoins(chain.PackageAddress("gno.land"+home), chain.Coins{chain.NewCoin("ugnot", 1_000_000)})
 	testing.SetOriginSend(chain.Coins{chain.NewCoin("ugnot", 1_000_000)})
+	fundBefore := PrizeFund()
 	tid := ClaimSkin(cross(cur), "kraken")
 	testing.SetOriginSend(nil)
 	if !owns(frank, tid) {
 		t.Fatal("frank holds the kraken")
 	}
 	bank := banker.NewReadonlyBanker()
-	if got := bank.GetCoins(purse).AmountOf("ugnot"); got != 1_000_000 {
-		t.Fatalf("the price goes to the harbour purse: %d", got)
+	if got := bank.GetCoins(purse).AmountOf("ugnot"); got != 1_000_000*(100-SkinFundPct)/100 {
+		t.Fatalf("part of the price goes to the harbour purse: %d", got)
+	}
+	if PrizeFund() != fundBefore+1_000_000*SkinFundPct/100 {
+		t.Fatalf("the rest grows the prize fund: %d", PrizeFund())
 	}
 	gina := testutils.TestAddress("relic-gina")
 	uassert.AbortsWithMessage(t, cur, ErrNoCaptain.Error(), func() { GiveRelic(cross(cur), gina, tid) })

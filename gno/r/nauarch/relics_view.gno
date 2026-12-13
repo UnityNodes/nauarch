@@ -71,11 +71,14 @@ func CatalogJSON() string {
 }
 
 func gnot(ugnot int64) string {
-	whole, frac := ugnot/1_000_000, ugnot%1_000_000
+	whole := ugnot / 1_000_000
+	frac := ugnot % 1_000_000
 	if frac == 0 {
 		return strconv.FormatInt(whole, 10) + " GNOT"
 	}
-	return strings.TrimRight(ufmt.Sprintf("%d.%06d", whole, frac), "0") + " GNOT"
+	digits := strconv.FormatInt(frac, 10)
+	padded := strings.Repeat("0", 6-len(digits)) + digits
+	return strconv.FormatInt(whole, 10) + "." + strings.TrimRight(padded, "0") + " GNOT"
 }
 
 func priceText(s Skin) string {
