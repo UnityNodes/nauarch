@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readNetworks } from "./config";
 import { probeRealm, realmStateOf, resolveNetwork, storageKey } from "./network";
 
-const REALM = "gno.land/r/demo/nauarch/v7";
+const REALM = "gno.land/r/demo/nauarch/v8";
 const base = { VITE_GNO_RPC_URL: "https://rpc.test.org", VITE_GNO_CHAIN_ID: "onyx-1", VITE_NAUARCH_REALM: REALM };
 const mainnet = {
   VITE_MAINNET_REALM: REALM,

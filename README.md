@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://nauarch.unitynodes.com"><b>Play now</b></a> &nbsp;·&nbsp;
   <a href="https://nauarch.unitynodes.com/fair-play"><b>Trailer and fair play</b></a> &nbsp;·&nbsp;
-  <a href="https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6"><b>Realm on gnoweb</b></a> &nbsp;·&nbsp;
+  <a href="https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v8"><b>Realm on gnoweb</b></a> &nbsp;·&nbsp;
   <a href="#run-it-locally"><b>Run it locally</b></a>
 </p>
 
@@ -39,9 +39,9 @@ He also learns. One legal fleet per captain per day, revealed after a battle of 
   </tr>
 </table>
 
-<sub>The stills and the trailer were recorded on an earlier deployment of the realm, whose Admiralty map already held captains' boards. The live realm (`nauarch/v6`) started fresh, so its map fills as battles are fought.</sub>
+<sub>The stills and the trailer were recorded on an earlier deployment of the realm, whose Admiralty map already held captains' boards. The live realm (`nauarch/v8`) started fresh, so its map fills as battles are fought.</sub>
 
-<sub>This repository is `nauarch/v7`: v6 plus the GNOT season prize and gold kept private to the realm. v7 is deployed on onyx and waits for the testnet package checker to enable it; until then the site and the links below run v6, where gold is still a registered GRC20 and skin sales go to the harbour purse.</sub>
+<sub>The live realm is `nauarch/v8`: the season prize in GNOT and gold kept private to the realm. It is the same code as `nauarch/v7`, which the testnet package checker turned down because its storage deposit cap was set too low. Earlier versions up to `nauarch/v6` stay on onyx with their battles.</sub>
 
 ## Try it in two minutes
 
@@ -63,7 +63,7 @@ browser (guest key or Adena)            Nauarch agent (gnomcp)
         │  Fire(cell)                            │  Answer(cell, hit, salt, proof, next)
         │  Answer(...)                           │  Speak(line)   Reveal(cells, salts)
         ▼                                        ▼
-   ┌───────────────────── realm nauarch/v6 ──────────────────────┐
+   ┌───────────────────── realm nauarch/v8 ──────────────────────┐
    │ seabed/v0: leaves sha256(index||cell||salt), Merkle root    │
    │ game.gno: turns, deadlines, proofs on every answer          │
    │ fleet.gno: legal fleet check at reveal (1×4, 2×3, 3×2, 4×1) │
@@ -95,9 +95,9 @@ browser (guest key or Adena)            Nauarch agent (gnomcp)
 
 | What | Where |
 |---|---|
-| Realm | [`gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6`](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6) |
+| Realm | [`gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v8`](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v8) |
 | Proof package | [`gno.land/p/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/seabed/v0`](https://onyx.testnets.gno.land/p/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/seabed/v0) |
-| gnoweb pages | [battles](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6) · [Admiralty map](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6:admiralty) · [season](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6:season) · [relics](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v6:relics) · `:battle/<id>` · `:captain/<address>` |
+| gnoweb pages | [battles](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v8) · [Admiralty map](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v8:admiralty) · [season](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v8:season) · [relics](https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v8:relics) · `:battle/<id>` · `:captain/<address>` |
 | JSON views | `GameJSON(id)` `HistoryJSON(id)` `PlayerJSON(addr)` `AdmiraltyJSON()` `ProfileJSON(addr)` `RelicsJSON(addr)` `CatalogJSON()` `SeasonJSON(n)` `BountiesJSON(addr)` |
 | Fair play | [What the realm guarantees, what it does not, and how to replay any battle from the chain](https://nauarch.unitynodes.com/fair-play) |
 
@@ -109,7 +109,7 @@ You need the gno v1.8 toolchain (`gno`, `gnokey`, `gnodev`) and Node 22.
 
 ```sh
 cd gno && gno test ./r/nauarch/ ./p/seabed/
-cd gno && gnodev local -paths gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v7
+cd gno && gnodev local -paths gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v8
 ```
 
 **Agent and harbour.** The env variables are listed in `ops/agent.env.example`; keys are read from files, never from the repo.
@@ -123,7 +123,7 @@ cd agent && npm ci && npm test && npm start
 ```sh
 cd web && npm ci && npm test
 VITE_GNO_RPC_URL=http://127.0.0.1:26657 VITE_GNO_CHAIN_ID=dev \
-VITE_NAUARCH_REALM=gno.land/r/<deployer>/nauarch/v7 VITE_API_URL=http://localhost:8792 \
+VITE_NAUARCH_REALM=gno.land/r/<deployer>/nauarch/v8 VITE_API_URL=http://localhost:8792 \
 VITE_SITE_URL=http://localhost:5173 npm run dev
 ```
 
@@ -131,7 +131,7 @@ For a local harbour, set `HARBOUR_ORIGINS=http://localhost:5173` and leave `HARB
 
 `ops/` has the production setup: a static Caddy site with `/api` proxied to the harbour, a systemd unit for the agent, and `deploy-site.sh`.
 
-**Testnet and mainnet.** One site plays the same realm code on either network, and a switch in the header picks one. Each network has its own agent and harbour: the testnet one on `/api`, the mainnet one on `/mainnet/api` (`ops/nauarch-agent-mainnet.service`, `ops/agent-mainnet.env.example`). `MAINNET_REALM=gno.land/r/<deployer>/nauarch/v7 ops/deploy-site.sh` builds the site with both; without `MAINNET_REALM` there is no switch. Guest keys and saved boards are kept apart per network. While the mainnet package waits for the Gno team to enable it, the mainnet side says so and sends players to testnet.
+**Testnet and mainnet.** One site plays the same realm code on either network, and a switch in the header picks one. Each network has its own agent and harbour: the testnet one on `/api`, the mainnet one on `/mainnet/api` (`ops/nauarch-agent-mainnet.service`, `ops/agent-mainnet.env.example`). `MAINNET_REALM=gno.land/r/<deployer>/nauarch/v8 ops/deploy-site.sh` builds the site with both; without `MAINNET_REALM` there is no switch. Guest keys and saved boards are kept apart per network. While the mainnet package waits for the Gno team to enable it, the mainnet side says so and sends players to testnet.
 
 ## Tests
 
