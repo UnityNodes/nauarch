@@ -1,3 +1,4 @@
+import { guestAllowed } from "@/lib/adena";
 import { Anchor, Loader2, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { HarbourStats } from "@/game/useHarbour";
@@ -29,7 +30,7 @@ export function Landing({ stats, ready, onEnter }: LandingProps) {
             {a && a.boards_counted > 0 ? `The Nauarch has read ${a.boards_counted.toLocaleString("en-US")} ${a.boards_counted === 1 ? "fleet" : "fleets"}. Hide yours.` : "The Nauarch reads the fleets captains reveal. Hide yours."}
           </h1>
           <p className="m-0 max-w-[54ch] text-base leading-relaxed text-ink/85 max-sm:text-[15px] max-sm:leading-snug">
-            He learns from the boards captains reveal after battles against him, and the realm never lets him see yours before the end.<span className="max-sm:hidden"> Play right here in the browser: each shot is a transaction on gno.land, and as a guest the harbour fuels your key so you never see a fee.</span>
+            He learns from the boards captains reveal after battles against him, and the realm never lets him see yours before the end.<span className="max-sm:hidden">{guestAllowed() ? " Play right here in the browser: each shot is a transaction on gno.land, and as a guest the harbour fuels your key so you never see a fee." : " On mainnet each shot is a transaction signed by your Adena wallet and paid in your own GNOT. Testnet stays free, with no wallet."}</span>
           </p>
         </div>
         <ul aria-label="Live from the chain" className="m-0 flex list-none flex-wrap gap-2 p-0">

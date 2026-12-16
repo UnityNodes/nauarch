@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { makeBalance, makeCaller, makeBlockPace, makeHeight, makeViewer } from "@/lib/chain";
 import type { AppConfig } from "@/lib/config";
-import { AdenaError, connectAdena, makeAdenaCaller, savedWallet, waitForAdena } from "@/lib/adena";
+import { AdenaError, connectAdena, guestAllowed, makeAdenaCaller, savedWallet, waitForAdena } from "@/lib/adena";
 import type { Caller } from "@/lib/chain";
 import { ensureGuest, GuestError, hasGuestKey, refuelGuest } from "@/lib/guest";
 import { fetchEvidence, fetchQuickAnswer, shareAnswer } from "@/lib/proofs";
@@ -33,7 +33,7 @@ interface Signer {
 async function signer(cfg: AppConfig, store: ReturnType<typeof browserStorage>): Promise<Signer> {
   if (savedWallet(store) === "adena") {
     const api = await waitForAdena();
-    if (!api) throw new AdenaError("Adena is not installed in this browser. Install it, or switch back to playing as a guest.");
+    if (!api) throw new AdenaError(guestAllowed() ? "Adena is not installed in this browser. Install it, or switch back to playing as a guest." : "Mainnet is played with your own Adena wallet, and it is not installed in this browser. Install Adena, or play free on testnet.");
     const accountId = await connectAdena(api, cfg.chainId, cfg.rpcUrl.split(",")[0]?.trim() ?? cfg.rpcUrl);
     return { accountId, caller: makeAdenaCaller(api, cfg.realm, accountId) };
   }

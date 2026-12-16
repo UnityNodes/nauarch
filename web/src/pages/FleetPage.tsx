@@ -1,3 +1,4 @@
+import { guestAllowed } from "@/lib/adena";
 import { Anchor, Check, Coins, Crown, Loader2, Lock, Pencil } from "lucide-react";
 import { MedalBadge } from "@/ui/MedalBadge";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
@@ -308,7 +309,7 @@ function FleetView({ cfg, session }: { readonly cfg: AppConfig; readonly session
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="m-0 font-display text-2xl font-bold">Skins</h2>
           <p className="m-0 max-w-[560px] text-xs text-muted">
-            Each skin is a GRC721 token in your wallet. Three are free, four come with rank, and three can be bought with GNOT, half of which goes to the season prize fund and half to the harbour that fuels new captains. A guest key starts with 5 GNOT, so the dearest one needs Adena or a later top-up. None of them changes a shot.
+            Each skin is a GRC721 token in your wallet. Three are free, four come with rank, and three can be bought with GNOT, half of which goes to the season prize fund and half to the harbour.{guestAllowed() ? " On testnet the harbour uses it to fuel new captains; a guest key starts with 5 GNOT, so the dearest one needs Adena or a later top-up." : ""} None of them changes a shot.
           </p>
         </div>
         {!cabin ? (

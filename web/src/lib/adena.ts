@@ -1,5 +1,6 @@
 import type { CallResult, Caller } from "./chain";
 import { networkOf } from "./config";
+import { activeNetwork, type Network } from "./network";
 import { isAddress, realmCall } from "./realm";
 import type { KeyValue } from "./storage";
 
@@ -33,7 +34,12 @@ export interface AdenaApi {
 
 export type WalletKind = "guest" | "adena";
 
-export function savedWallet(store: KeyValue): WalletKind {
+export function guestAllowed(network: Network = activeNetwork()): boolean {
+  return network !== "mainnet";
+}
+
+export function savedWallet(store: KeyValue, network: Network = activeNetwork()): WalletKind {
+  if (!guestAllowed(network)) return "adena";
   return store.get(WALLET_SLOT) === "adena" ? "adena" : "guest";
 }
 

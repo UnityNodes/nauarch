@@ -10,7 +10,8 @@ import { subscribeRoute } from "@/lib/router";
 import { duelFromLocation } from "@/ui/DuelCards";
 import { Landing } from "@/ui/Landing";
 import { Shell } from "@/ui/Shell";
-import { saveWallet, savedWallet } from "@/lib/adena";
+import { chooseNetwork } from "@/lib/network";
+import { ADENA_INSTALL_URL, guestAllowed, saveWallet, savedWallet } from "@/lib/adena";
 import { browserStorage } from "@/lib/storage";
 
 const LANDED = "nauarch.landed";
@@ -75,7 +76,17 @@ export function Play({ cfg }: { readonly cfg: AppConfig }) {
             Try again
           </Button>
         )}
-        {savedWallet(browserStorage()) === "adena" && (
+        {!guestAllowed() && (
+          <>
+            <a href={ADENA_INSTALL_URL} target="_blank" rel="noreferrer" className="text-sm font-semibold text-ink underline-offset-2 hover:underline">
+              Get Adena
+            </a>
+            <button type="button" onClick={() => chooseNetwork("testnet")} className="text-sm font-semibold text-ink underline-offset-2 hover:underline">
+              Play free on testnet
+            </button>
+          </>
+        )}
+        {guestAllowed() && savedWallet(browserStorage()) === "adena" && (
           <Button
             variant="glass"
             onClick={() => {

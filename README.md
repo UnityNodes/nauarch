@@ -49,12 +49,12 @@ He also learns. One legal fleet per captain per day, revealed after a battle of 
 
 | Do this | You will see |
 |---|---|
-| Open [the site](https://nauarch.unitynodes.com) and press **Take command** | A guest key is made in your browser and the harbour sends it GNOT for fees (5 on testnet). You need no extension or seed phrase. |
+| Open [the site](https://nauarch.unitynodes.com) and press **Take command** | On testnet a guest key is made in your browser and the harbour sends it 5 GNOT for fees, so you need no extension or seed phrase. On mainnet you play with your own Adena wallet and pay the fees yourself. |
 | Press **Shuffle** or drag ships, then **Set sail** | `ChallengeNauarch` goes on chain with only the Merkle root of your board. Only the cells already shot leave your browser before the end. |
 | Fire at a cell | `Fire` is a transaction. The Nauarch answers with `Answer`, carrying the salt and proof for that cell. |
 | Watch his first shots | The bubble says why he chose the cell: "hunting from the Admiralty map", "finishing your wounded ship", "he remembers you" or "open-water odds". |
 | Finish the battle, open **Verify** | Every shot is listed. Each of the Nauarch's answers the harbour hands over, and his board at the end, is checked again in your browser against his sealed root; anything withheld shows as checked by the realm only. |
-| Open **Your fleet** | Claim a free skin, launch your flagship, buy a skin for 1 to 5 GNOT (a guest key starts with 5 GNOT on testnet and less on mainnet, so the 5 GNOT skin needs Adena or a later top-up). All of them are GRC721 tokens drawn by the realm. |
+| Open **Your fleet** | Claim a free skin, launch your flagship, buy a skin for 1 to 5 GNOT (a testnet guest key starts with 5 GNOT, so the 5 GNOT skin needs Adena or a later top-up). All of them are GRC721 tokens drawn by the realm. |
 | Open the realm in gnoweb | The same battles, the Admiralty heat map, the season table and every relic, rendered by `Render()` with SVG. |
 
 ## How it works on Gno
@@ -82,14 +82,14 @@ browser (guest key or Adena)            Nauarch agent (gnomcp)
 - **Gold is in-game only.** `NAUGOLD` is a GRC20 ledger private to the realm: no transfer call, no registry entry, so it cannot be traded and has no GNOT value. Every captain starts with 100. The Nauarch's side is a ladder of four commanders: Lieutenant Brack, Commodore Hale, Vice-Admiral Sorn and the Nauarch himself, each unlocked by beating the one below. A battle costs an entry into escrow (2 to 10 gold up the ladder, more while his treasury is low, never more than you hold), and any win in a battle that counts pays a bounty of 5% of his treasury, capped at 8, 16, 30 and 50. Duels between captains cost no entry.
 - **Relics are a GRC721.** The collection `Nauarch Relics` (`p/nt/grc721`) holds:
   - a flagship bound to its captain, which gains a mast with every rank;
-  - ten skins: three free, four unlocked by rank, three sold for testnet GNOT, half to the harbour purse and half to the season prize fund;
+  - ten skins: three free, four unlocked by rank, three sold for GNOT, half to the harbour purse and half to the season prize fund;
   - five battle medals, each linked to the proven battle that won it, and a Smuggler medal for finding the hidden cove;
   - season colours for the top three of every week.
 
   Relics change how a ship looks and nothing about how it plays.
 - **A GNOT prize without stakes.** Nobody stakes GNOT to play. A season's prize is fixed by the owner before the season starts, from a fund fed by deposits and by half of every skin sale, and cannot be changed or withdrawn once the season is on. `PaySeasonPrize`, callable by anyone after the season, splits it 50/30/20 among the top three by prize points: the XP of each win against the Nauarch's side with a fleet the realm proved legal, times the rung. Three such wins are needed, duels and losses earn none, each captain gets ten challenges a day, and unclaimed places return to the fund.
 - **Seasons and bounties.** A season is 7 days of 24,000 blocks each. Season XP and duel wins are ranked on chain. Three daily bounties, such as "sink a fleet with at least 45% of shots on target", pay 25 XP and 10 gold from the Nauarch's treasury (the gold only while the treasury holds it) when a win by sinking the fleet, in a battle of 20 shots or more, meets them.
-- **Wallets.** The default is a guest key in the browser, fuelled by the harbour with per-address and per-IP limits. **Connect Adena** signs the same calls through `adena.DoContract`, so relics live in your own wallet.
+- **Wallets.** On mainnet only Adena signs. On testnet the default is a guest key in the browser, fuelled by the harbour with per-address and per-IP limits. **Connect Adena** signs the same calls through `adena.DoContract`, so relics live in your own wallet.
 
 <p align="center"><img src="docs/media/relics.jpg" alt="A flagship relic" width="70%"></p>
 
@@ -145,8 +145,8 @@ For a local harbour, set `HARBOUR_ORIGINS=http://localhost:5173` and leave `HARB
 
 ## Limits, said plainly
 
-- The same realm runs on mainnet (gnoland-1) and testnet (onyx-1). Testnet GNOT has no value. On mainnet the harbour fuels guest keys with real GNOT, so its grants are smaller and its daily caps tighter.
-- The harbour pays for guest keys, so those players do not hold their own funds. Use Adena for that.
+- The same realm runs on mainnet (gnoland-1) and testnet (onyx-1). Testnet GNOT has no value. On mainnet there are no guest keys: a key kept in a browser and fuelled with real GNOT could be emptied by anyone, so mainnet captains bring their own Adena wallet.
+- On testnet the harbour pays for guest keys, so those players do not hold their own funds. Use Adena for that.
 - The Nauarch's agent keeps his board between moves. The realm stops him lying about it, but if the agent goes down he loses on time.
 - A captain who plays against their own second account can farm medals and duel wins, and the daily missions a duel meets pay up to 30 gold a day per account from the Nauarch's treasury.
 

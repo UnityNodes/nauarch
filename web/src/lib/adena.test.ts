@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { connectAdena, findAdena, makeAdenaCaller, saveWallet, savedWallet, type AdenaApi } from "./adena";
+import { connectAdena, findAdena, guestAllowed, makeAdenaCaller, saveWallet, savedWallet, type AdenaApi } from "./adena";
 import { memoryStorage } from "./storage";
 
 const ME = "g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4";
@@ -31,6 +31,16 @@ describe("adena", () => {
     expect(savedWallet(store)).toBe("guest");
     expect(findAdena({ adena: { DoContract: 1 } })).toBeNull();
     expect(findAdena({ adena: fake() })).not.toBeNull();
+  });
+
+  it("signs only with Adena on mainnet, where a guest key would hold real GNOT", () => {
+    const store = memoryStorage();
+    expect(guestAllowed("testnet")).toBe(true);
+    expect(guestAllowed("mainnet")).toBe(false);
+    expect(savedWallet(store, "mainnet")).toBe("adena");
+    saveWallet(store, "guest");
+    expect(savedWallet(store, "mainnet")).toBe("adena");
+    expect(savedWallet(store, "testnet")).toBe("guest");
   });
 
   it("connects and switches Adena to the game's chain", async () => {

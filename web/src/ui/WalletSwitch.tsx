@@ -1,6 +1,6 @@
 import { ExternalLink, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
-import { ADENA_INSTALL_URL, findAdena, saveWallet, savedWallet, type WalletKind } from "@/lib/adena";
+import { ADENA_INSTALL_URL, findAdena, guestAllowed, saveWallet, savedWallet, type WalletKind } from "@/lib/adena";
 import { hasGuestKey } from "@/lib/guest";
 import { browserStorage } from "@/lib/storage";
 import { cn } from "@/lib/utils";
@@ -29,9 +29,11 @@ export function WalletSwitch({ accountId, className }: { readonly accountId?: st
             Signing with <b className="font-semibold text-ink">Adena</b>
             {short ? ` · ${short}` : ""}
           </span>
-          <button type="button" onClick={() => switchTo("guest")} className="font-semibold underline-offset-4 hover:text-ink hover:underline">
-            Play as guest
-          </button>
+          {guestAllowed() && (
+            <button type="button" onClick={() => switchTo("guest")} className="font-semibold underline-offset-4 hover:text-ink hover:underline">
+              Play as guest
+            </button>
+          )}
         </>
       ) : hasAdena ? (
         <>

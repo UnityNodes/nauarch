@@ -72,7 +72,7 @@ export function sections(l: Live): Section[] {
       short: "Overview",
       body: (
         <>
-          <p>Nauarch is a naval battle played against a realm on gno.land. Your browser makes its own key and the harbour sends it a little GNOT for fees, so you never install a wallet. Every shot is a real transaction, and the realm turns away any answer that comes without a proof.</p>
+          <p>Nauarch is a naval battle played against a realm on gno.land. {l.mainnet ? "On mainnet you sign with your own Adena wallet and pay the fees in GNOT; on testnet your browser makes its own key and the harbour sends it a little GNOT for fees, so you never install a wallet." : "Your browser makes its own key and the harbour sends it a little GNOT for fees, so you never install a wallet."} Every shot is a real transaction, and the realm turns away any answer that comes without a proof.</p>
           <p>Your opponents are <b>the Nauarch's side</b>: Lieutenant Brack first, then Commodore Hale, Vice-Admiral Sorn and the admiral himself, all played from his own account on the chain. He studies the boards captains reveal after battles against him, his higher captains aim where captains like to hide, and he says his lines on chain. He sealed his own board before your first shot, so he can't move a ship once the battle starts.</p>
           <p>Live on {l.network}: <b>{v(l.players)}</b> {l.players === 1 ? "captain" : "captains"}, <b>{v(l.games)}</b> {l.games === 1 ? "battle" : "battles"} opened, realm <code>{l.realm}</code>.</p>
         </>
@@ -84,7 +84,7 @@ export function sections(l: Live): Section[] {
       short: "Quick start",
       body: (
         <ol>
-          <li>Open the site and press <b>Take command</b>. Your browser makes a key, the harbour fuels it, and the realm enlists you with {v(l.startGold)} gold on your first move.</li>
+          <li>Open the site and press <b>Take command</b>. {l.mainnet ? "Adena asks you to connect, and the realm enlists you" : "Your browser makes a key, the harbour fuels it, and the realm enlists you"} with {v(l.startGold)} gold on your first move.</li>
           <li>Place your ships: drag a ship, or tap it and then open water to move it, press <b>Turn</b> (or tap it again) to turn it, or press Shuffle. Once the Admiralty map holds boards, red cells show where captains hid most often. Hide in the cold water.</li>
           <li>Press <b>Set sail</b>, and wait for his opening shot: whoever accepts a battle fires first. Then tap a cell in the fog to fire. A hit lets you fire again.</li>
           <li>When the battle ends, press <b>Verify</b> to re-check the Nauarch's proofs in your browser.</li>
@@ -247,6 +247,7 @@ export function sections(l: Live): Section[] {
       short: "Key and fees",
       body: (
         <ul>
+          {l.mainnet && <li>On mainnet there is no guest key: you play with your own Adena wallet and every move is a transaction you approve and pay for in GNOT. The guest key described below works only on testnet, where the GNOT is free.</li>}
           <li>The first time you start playing as a guest (Take command, a duel link, or switching back from Adena), the browser makes a secp256k1 key and keeps it in local storage. Its address (<code>g1…</code>) is your captain.</li>
           <li>The harbour sends that address a few GNOT so it can pay fees. It tops you up when you run low, a few times an hour per address, with hourly and daily caps per IP address and a daily cap in total.</li>
           <li>Every move is a <code>MsgCall</code> to the realm, signed by your browser. A guest never sees a fee prompt.</li>
@@ -302,7 +303,7 @@ export function sections(l: Live): Section[] {
       short: "FAQ",
       body: (
         <>
-          <p><b>Is this real money?</b> {l.mainnet ? <>Gold never is. On {l.network} the GNOT that pays fees and buys skins is real; the harbour pays it for guest keys.</> : <>No. Everything runs on {l.network}; GNOT and gold here are testnet tokens.</>}</p>
+          <p><b>Is this real money?</b> {l.mainnet ? <>Gold never is. On {l.network} the GNOT that pays fees and buys skins is real and comes from your own Adena wallet. Testnet stays free.</> : <>No. Everything runs on {l.network}; GNOT and gold here are testnet tokens.</>}</p>
           <p><b>Can the Nauarch see my ships?</b> No. He learns only from boards revealed after finished battles.</p>
           <p><b>Can I see his board?</b> Not until the battle ends. His root is on chain from the start, and his agent opens the board at the end of every battle, won or lost, so his fleet then rises from that root on screen.</p>
           <p><b>I closed the tab mid-battle.</b> Open the site again or press <b>Back to battle</b> on any page; the battle picks up where it was.</p>
