@@ -74,3 +74,32 @@ test("an unscored battle ends without a last line", async () => {
   await admiral.tick();
   assert.deepEqual(seat.calls, ["Reveal"]);
 });
+
+test("a failing move waits longer before each retry instead of paying a fee every tick", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "retry-"));
+  const store = new BoardStore(dir);
+  store.save(7, newBoard(() => 0.5));
+  const seat = new FakeSeat();
+  let tries = 0;
+  seat.call = async () => {
+    tries++;
+    throw new Error("out of gas");
+  };
+  let clock = 1_000_000;
+  const voice = new Voice({ url: null, key: null, model: null, timeoutMs: 1000 }, () => 0);
+  const admiral = new Admiral(seat, store, voice, () => undefined, () => 0.5, new Journal(join(dir, "evidence")), () => clock);
+  seat.jobs = "7 2 0 -1 500 0 1 0 0";
+  await admiral.tick();
+  assert.equal(tries, 1);
+  await admiral.tick();
+  assert.equal(tries, 1);
+  clock += 2_000;
+  await admiral.tick();
+  assert.equal(tries, 2);
+  clock += 2_000;
+  await admiral.tick();
+  assert.equal(tries, 2);
+  clock += 2_000;
+  await admiral.tick();
+  assert.equal(tries, 3);
+});

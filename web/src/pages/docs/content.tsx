@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 export interface Live {
   readonly realm: string;
   readonly network: string;
+  readonly mainnet: boolean;
   readonly nauarch: string;
   readonly players: number | null;
   readonly games: number | null;
@@ -247,9 +248,9 @@ export function sections(l: Live): Section[] {
       body: (
         <ul>
           <li>The first time you start playing as a guest (Take command, a duel link, or switching back from Adena), the browser makes a secp256k1 key and keeps it in local storage. Its address (<code>g1…</code>) is your captain.</li>
-          <li>The harbour sends that address a few GNOT so it can pay fees. It tops you up when you run low, a few times an hour per address, with hourly and daily caps per network address and a daily cap in total.</li>
+          <li>The harbour sends that address a few GNOT so it can pay fees. It tops you up when you run low, a few times an hour per address, with hourly and daily caps per IP address and a daily cap in total.</li>
           <li>Every move is a <code>MsgCall</code> to the realm, signed by your browser. A guest never sees a fee prompt.</li>
-          <li>It's an ordinary Gno account. It holds your fuel, your gold and your relics, all worth nothing outside this testnet.</li>
+          <li>It's an ordinary Gno account. It holds your fuel, your gold and your relics.{l.mainnet ? " On mainnet the fuel is real GNOT; gold and relics stay inside the game." : " On testnet all of it is worth nothing outside the game."}</li>
           <li>Clearing your browser storage loses the key, and with it the captain.</li>
           <li>Prefer your own wallet? Press <b>Connect Adena</b>. The same calls are then signed by Adena on {l.network} and paid from your own GNOT, and your relics live in your wallet. Duel chat needs the guest key, so it is off for Adena captains.</li>
         </ul>
@@ -301,7 +302,7 @@ export function sections(l: Live): Section[] {
       short: "FAQ",
       body: (
         <>
-          <p><b>Is this real money?</b> No. Everything runs on {l.network}; GNOT and gold here are testnet tokens.</p>
+          <p><b>Is this real money?</b> {l.mainnet ? <>Gold never is. On {l.network} the GNOT that pays fees and buys skins is real; the harbour pays it for guest keys.</> : <>No. Everything runs on {l.network}; GNOT and gold here are testnet tokens.</>}</p>
           <p><b>Can the Nauarch see my ships?</b> No. He learns only from boards revealed after finished battles.</p>
           <p><b>Can I see his board?</b> Not until the battle ends. His root is on chain from the start, and his agent opens the board at the end of every battle, won or lost, so his fleet then rises from that root on screen.</p>
           <p><b>I closed the tab mid-battle.</b> Open the site again or press <b>Back to battle</b> on any page; the battle picks up where it was.</p>

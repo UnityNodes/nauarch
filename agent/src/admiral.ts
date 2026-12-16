@@ -8,6 +8,8 @@ import type { BoardStore } from "./store.js";
 import type { Moment, Voice } from "./voice.js";
 
 const ME = 1;
+const RETRY_BASE_MS = 2_000;
+const RETRY_MAX_MS = 300_000;
 const END_MOMENTS: ReadonlySet<string> = new Set(["won", "lost", "won-other", "lost-other"]);
 const CAPTAIN = 0;
 const NO_CELL = -1;
@@ -50,14 +52,17 @@ export class Admiral {
   readonly #boardless = new Set<number>();
   readonly #tiers = new Map<number, number>();
   readonly #journal: Journal | null;
+  readonly #now: () => number;
+  readonly #failing = new Map<string, { readonly fails: number; readonly until: number }>();
 
-  constructor(chain: Seat, store: BoardStore, voice: Voice, log: Log, rng: Rng = cryptoRng(), journal: Journal | null = null) {
+  constructor(chain: Seat, store: BoardStore, voice: Voice, log: Log, rng: Rng = cryptoRng(), journal: Journal | null = null, now: () => number = Date.now) {
     this.#chain = chain;
     this.#store = store;
     this.#voice = voice;
     this.#log = log;
     this.#rng = rng;
     this.#journal = journal;
+    this.#now = now;
   }
 
   async tick(): Promise<number> {
@@ -66,13 +71,23 @@ export class Admiral {
     if (!jobs.length) return 0;
     const height = await this.#chain.height();
     let acted = 0;
+    const live = new Set<string>();
     for (const job of jobs) {
+      const key = `${job.id}:${job.status}:${job.shooter}:${job.pending}`;
+      live.add(key);
+      const failing = this.#failing.get(key);
+      if (failing && this.#now() < failing.until) continue;
       try {
         if (await this.#handle(job, height)) acted++;
+        this.#failing.delete(key);
       } catch (err) {
-        this.#log(`battle ${job.id}: ${err instanceof Error ? err.message : String(err)}`);
+        const fails = (failing?.fails ?? 0) + 1;
+        const wait = Math.min(RETRY_BASE_MS * 2 ** (fails - 1), RETRY_MAX_MS);
+        this.#failing.set(key, { fails, until: this.#now() + wait });
+        this.#log(`battle ${job.id}: ${err instanceof Error ? err.message : String(err)} (retry in ${Math.round(wait / 1000)}s)`);
       }
     }
+    for (const key of this.#failing.keys()) if (!live.has(key)) this.#failing.delete(key);
     return acted;
   }
 

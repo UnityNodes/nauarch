@@ -33,6 +33,7 @@ function useLive(cfg: AppConfig): Live {
     return {
       realm: cfg.realm,
       network: networkOf(cfg.chainId),
+      mainnet: cfg.chainId === "gnoland-1",
       nauarch: config?.nauarch ?? "",
       players: config ? Math.max(0, config.players - (config.nauarch ? 1 : 0)) : null,
       games: config?.games ?? null,

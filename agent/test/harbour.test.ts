@@ -8,7 +8,7 @@ import { secp256k1 } from "@noble/curves/secp256k1.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { cryptoRng, newBoard, proofHex, rootHex, saltHex } from "../src/board.js";
 import { chatPayload, ownerOfKey } from "../src/chat.js";
-import { Harbour, type Faucet } from "../src/harbour.js";
+import { Harbour, ipv6Prefix, type Faucet } from "../src/harbour.js";
 import { Journal } from "../src/journal.js";
 import { BoardStore } from "../src/store.js";
 
@@ -162,4 +162,12 @@ test("proofs reveal the Nauarch's fleet only once the battle is decided", async 
   const done = (await (await fetch(`${h.base}/api/game/4/proofs`)).json()) as { nauarch: { reveal: { cells: string } | null } };
   assert.equal(done.nauarch.reveal?.cells, board.cells.join(""));
   await h.close();
+});
+
+test("IPv6 guests are counted per /64 however the address is written", () => {
+  assert.equal(ipv6Prefix("2001:db8::1"), "2001:db8:0:0");
+  assert.equal(ipv6Prefix("2001:db8::2"), ipv6Prefix("2001:db8:0:0:ffff::9"));
+  assert.equal(ipv6Prefix("2001:0db8:00ab:0001:aaaa:bbbb:cccc:dddd"), "2001:db8:ab:1");
+  assert.equal(ipv6Prefix("::1"), "0:0:0:0");
+  assert.equal(ipv6Prefix("fe80::1%eth0"), "fe80:0:0:0");
 });

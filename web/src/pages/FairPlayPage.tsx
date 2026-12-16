@@ -20,10 +20,10 @@ const STACK = ["Gno 1.8 realm", "seabed Merkle package", "GRC20 gold", "GRC721 r
 
 const DOORS = [
   { href: "/replay", icon: Clapperboard, title: "Watch a finished battle", line: "Once his side has sunk a captain's fleet, that battle is replayed from the realm and the harbour's record in about a minute, with his lines and his fleet rising from its sealed root at the end." },
-  { href: "/", icon: Anchor, title: "Play the Nauarch", line: "Open it in a fresh browser. No wallet, no seed phrase, no popup: your browser makes a key, the harbour fuels it, and you fire in seconds." },
+  { href: "/", icon: Anchor, title: "Play the Nauarch", line: "Open it in a fresh browser. Nothing to install: your browser makes a key, the harbour fuels it, and you fire in seconds." },
   { href: "/", icon: Swords, title: "Duel a friend", line: "Press Take command, then Duel a friend instead, then Create the duel link, and send it. They play from their own browser, no wallet either, with the same proofs on every answer." },
   { href: "/admiralty", icon: MapIcon, title: "Admiralty map", line: "Where captains hide ships, built only from boards the realm checked at reveal. His higher captains weigh the hot cells when they aim." },
-  { href: "/treasury", icon: Coins, title: "Treasury", line: "Bounties shrink and entry fees rise as he grows poor. Play out 50 battles to see his treasury hold." },
+  { href: "/treasury", icon: Coins, title: "Treasury", line: "Bounties shrink and entry fees rise as he grows poor. Simulate 50 battles to see whether his treasury holds." },
 ] as const;
 
 const PROOFS = [
@@ -39,7 +39,7 @@ const LIMITS = [
   "An illegal fleet is caught only at the final reveal, so the cheat plays until then. A losing side that never reveals is not checked: the web client reveals while you have the game open and the Nauarch's agent reveals in every battle, but a captain with another client can skip it after losing. A zero-knowledge check at the seal is future work.",
   "The Nauarch's agent keeps his board and salts. It can't change them after the seal, but it can see them, and so could whoever runs it.",
   "How he aims and what he says are chosen off chain by the agent. The realm checks that each move is legal and his, not that he followed the map.",
-  "The harbour fuels new browser keys from its own purse, with hourly limits per address, hourly and daily caps per network address and a daily cap in total. People sharing one network address may hit them.",
+  "The harbour fuels new browser keys from its own purse, with hourly limits per address, hourly and daily caps per IP address and a daily cap in total. People sharing one IP address may hit them.",
   "Medals, bounties and season standings count battles between any two accounts, so a captain who duels their own second account can farm them. They are cosmetic and pay at most 30 gold a day.",
   "The replay shows only battles the Nauarch won by sinking the whole fleet, because it rebuilds the captain's fleet from his hits.",
 ] as const;

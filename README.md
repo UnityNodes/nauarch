@@ -10,15 +10,17 @@
 <p align="center">
   <a href="https://nauarch.unitynodes.com"><b>Play now</b></a> &nbsp;·&nbsp;
   <a href="https://nauarch.unitynodes.com/fair-play"><b>Trailer and fair play</b></a> &nbsp;·&nbsp;
-  <a href="https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v8"><b>Realm on gnoweb</b></a> &nbsp;·&nbsp;
+  <a href="https://gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v8"><b>Realm on mainnet</b></a> &nbsp;·&nbsp;
+  <a href="https://onyx.testnets.gno.land/r/g1h4uze80ughjth8g3pv9dqmempg9j29zzktvql4/nauarch/v8"><b>Realm on testnet</b></a> &nbsp;·&nbsp;
   <a href="#run-it-locally"><b>Run it locally</b></a>
 </p>
 
 <p align="center">
+  <img alt="gno.land gnoland-1 mainnet" src="https://img.shields.io/badge/gno.land-gnoland--1%20mainnet-0b7285">
   <img alt="gno.land onyx-1 testnet" src="https://img.shields.io/badge/gno.land-onyx--1%20testnet-0b7285">
   <img alt="Realm tests" src="https://img.shields.io/badge/realm%20tests-36%20passing-2f9e44">
-  <img alt="Web tests" src="https://img.shields.io/badge/web%20tests-400%20passing-2f9e44">
-  <img alt="Agent tests" src="https://img.shields.io/badge/agent%20tests-34%20passing-2f9e44">
+  <img alt="Web tests" src="https://img.shields.io/badge/web%20tests-401%20passing-2f9e44">
+  <img alt="Agent tests" src="https://img.shields.io/badge/agent%20tests-36%20passing-2f9e44">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-495057">
 </p>
 
@@ -41,18 +43,18 @@ He also learns. One legal fleet per captain per day, revealed after a battle of 
 
 <sub>The stills and the trailer were recorded on an earlier deployment of the realm, whose Admiralty map already held captains' boards. The live realm (`nauarch/v8`) started fresh, so its map fills as battles are fought.</sub>
 
-<sub>The live realm is `nauarch/v8`: the season prize in GNOT and gold kept private to the realm. It is the same code as `nauarch/v7`, which the testnet package checker turned down because its storage deposit cap was set too low. Earlier versions up to `nauarch/v6` stay on onyx with their battles.</sub>
+<sub>The live realm is `nauarch/v8`, on Gno.land mainnet (gnoland-1) and on testnet onyx-1 at the same path. It added the GNOT season prize and keeps gold private to the realm. It is the same code as `nauarch/v7`, which the testnet package checker turned down because its storage deposit cap was set too low. Earlier versions up to `nauarch/v6` stay on onyx with their battles.</sub>
 
 ## Try it in two minutes
 
 | Do this | You will see |
 |---|---|
-| Open [the site](https://nauarch.unitynodes.com) and press **Take command** | A guest key is made in your browser and the harbour sends it 5 testnet GNOT. No extension, no seed phrase. |
+| Open [the site](https://nauarch.unitynodes.com) and press **Take command** | A guest key is made in your browser and the harbour sends it GNOT for fees (5 on testnet). You need no extension or seed phrase. |
 | Press **Shuffle** or drag ships, then **Set sail** | `ChallengeNauarch` goes on chain with only the Merkle root of your board. Only the cells already shot leave your browser before the end. |
 | Fire at a cell | `Fire` is a transaction. The Nauarch answers with `Answer`, carrying the salt and proof for that cell. |
 | Watch his first shots | The bubble says why he chose the cell: "hunting from the Admiralty map", "finishing your wounded ship", "he remembers you" or "open-water odds". |
-| Finish the battle, open **Verify** | Every shot. Each of the Nauarch's answers the harbour hands over, and his board at the end, is checked again in your browser against his sealed root; anything withheld shows as checked by the realm only. |
-| Open **Your fleet** | Claim a free skin, launch your flagship, buy a skin for 1 to 5 GNOT (a guest key starts with 5 GNOT, so the 5 GNOT skin needs Adena or a later top-up). All of them are GRC721 tokens drawn by the realm. |
+| Finish the battle, open **Verify** | Every shot is listed. Each of the Nauarch's answers the harbour hands over, and his board at the end, is checked again in your browser against his sealed root; anything withheld shows as checked by the realm only. |
+| Open **Your fleet** | Claim a free skin, launch your flagship, buy a skin for 1 to 5 GNOT (a guest key starts with 5 GNOT on testnet and less on mainnet, so the 5 GNOT skin needs Adena or a later top-up). All of them are GRC721 tokens drawn by the realm. |
 | Open the realm in gnoweb | The same battles, the Admiralty heat map, the season table and every relic, rendered by `Render()` with SVG. |
 
 ## How it works on Gno
@@ -131,19 +133,19 @@ For a local harbour, set `HARBOUR_ORIGINS=http://localhost:5173` and leave `HARB
 
 `ops/` has the production setup: a static Caddy site with `/api` proxied to the harbour, a systemd unit for the agent, and `deploy-site.sh`.
 
-**Testnet and mainnet.** One site plays the same realm code on either network, and a switch in the header picks one. Each network has its own agent and harbour: the testnet one on `/api`, the mainnet one on `/mainnet/api` (`ops/nauarch-agent-mainnet.service`, `ops/agent-mainnet.env.example`). `MAINNET_REALM=gno.land/r/<deployer>/nauarch/v8 ops/deploy-site.sh` builds the site with both; without `MAINNET_REALM` there is no switch. Guest keys and saved boards are kept apart per network. While the mainnet package waits for the Gno team to enable it, the mainnet side says so and sends players to testnet.
+**Testnet and mainnet.** One site plays the same realm code on either network, and a switch in the header picks one. Each network has its own agent and harbour: the testnet one on `/api`, the mainnet one on `/mainnet/api` (`ops/nauarch-agent-mainnet.service`, `ops/agent-mainnet.env.example`). `MAINNET_REALM=gno.land/r/<deployer>/nauarch/v8 ops/deploy-site.sh` builds the site with both; without `MAINNET_REALM` there is no switch. Guest keys and saved boards are kept apart per network. If the mainnet package is not enabled yet, the mainnet side says so and sends players to testnet.
 
 ## Tests
 
 | Part | Tests | Covers |
 |---|---|---|
 | Realm | 31 + 5 for `seabed` | full battles with proofs, lying answers, turn and seat rules, fleet legality, timeouts, concessions, the captain ladder, bounty and stake, the ledger, relic claims and payments, soulbound transfers, medals, bounties and season podiums |
-| Agent | 34 | the brain, aiming, harbour limits, proofs and duel chat |
-| Web | 400 | realm calls, proof verification, Adena, relics, seasons, placement and the network switch |
+| Agent | 36 | the brain, aiming, harbour limits, retry backoff, proofs and duel chat |
+| Web | 401 | realm calls, proof verification, Adena, relics, seasons, placement and the network switch |
 
 ## Limits, said plainly
 
-- Testnet only (onyx-1). GNOT here has no value, and there is no mainnet deployment.
+- The same realm runs on mainnet (gnoland-1) and testnet (onyx-1). Testnet GNOT has no value. On mainnet the harbour fuels guest keys with real GNOT, so its grants are smaller and its daily caps tighter.
 - The harbour pays for guest keys, so those players do not hold their own funds. Use Adena for that.
 - The Nauarch's agent keeps his board between moves. The realm stops him lying about it, but if the agent goes down he loses on time.
 - A captain who plays against their own second account can farm medals and duel wins, and the daily missions a duel meets pay up to 30 gold a day per account from the Nauarch's treasury.

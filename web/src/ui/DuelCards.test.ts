@@ -16,4 +16,13 @@ describe("duel links", () => {
     expect(duelFromLocation("?duel=-1", "")).toBeNull();
     expect(duelFromLocation("", "")).toBeNull();
   });
+
+  it("keeps a mainnet invite on mainnet", () => {
+    const k = "cd".repeat(32);
+    const link = duelLink("https://example.org", 9, k, "mainnet");
+    const url = new URL(link);
+    expect(url.searchParams.get("net")).toBe("mainnet");
+    expect(duelFromLocation(url.search, url.hash, url.pathname)).toEqual({ gameId: 9, secret: k });
+    expect(duelLink("https://example.org", 9, k, "testnet")).not.toContain("net=");
+  });
 });

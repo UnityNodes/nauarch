@@ -118,7 +118,18 @@ function clientIp(req: IncomingMessage, trustProxy: boolean): string {
   const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
   if (v4) return v4[1] as string;
   if (!ip.includes(":")) return ip;
-  return ip.split(":").slice(0, 4).join(":");
+  return ipv6Prefix(ip);
+}
+
+export function ipv6Prefix(ip: string): string {
+  const bare = ip.replace(/%.*$/, "").toLowerCase();
+  const [head = "", tail] = bare.split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  const fill = tail === undefined ? [] : Array<string>(Math.max(0, 8 - left.length - right.length)).fill("0");
+  const groups = [...left, ...fill, ...right];
+  if (groups.length !== 8 || groups.some((g) => !/^[0-9a-f]{1,4}$/.test(g))) return bare;
+  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":");
 }
 
 function gameId(raw: string | undefined): number {
@@ -172,7 +183,7 @@ export class Harbour {
       const status = err instanceof HttpError ? err.status : 500;
       if (status >= 500) this.#o.log(`harbour ${req.method} ${req.url}: ${err instanceof Error ? err.message : String(err)}`);
       const upstream = status >= 500 && /\b50[234]\b|timed? ?out|ECONN|fetch failed|socket/i.test(err instanceof Error ? err.message : String(err));
-      send(res, upstream ? 503 : status, { error: upstream ? "the gno.land testnet is not answering right now, try again in a minute" : status >= 500 ? "the harbour hit a squall, try again" : (err as Error).message });
+      send(res, upstream ? 503 : status, { error: upstream ? "gno.land is not answering right now, try again in a minute" : status >= 500 ? "the harbour hit a squall, try again" : (err as Error).message });
     }
   }
 

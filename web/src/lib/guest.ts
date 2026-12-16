@@ -98,7 +98,7 @@ export async function ensureGuest(
   }
   const body = (await res.json().catch(() => ({}))) as { error?: unknown };
   if (!res.ok) {
-    const message = typeof body.error === "string" && body.error.length < 200 ? body.error : res.status >= 500 ? "The harbour or the gno.land testnet is not answering right now. Try again in a minute." : "Could not sign you on as a captain.";
+    const message = typeof body.error === "string" && body.error.length < 200 ? body.error : res.status >= 500 ? "The harbour or gno.land is not answering right now. Try again in a minute." : "Could not sign you on as a captain.";
     throw new GuestError(message, res.status >= 500 || res.status === 429);
   }
   if (!(await waitForFuel(accountId, balance, wait))) throw new GuestError("Your ship is still waiting for fuel. Try again in a moment.", true);

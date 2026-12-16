@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { makeViewer } from "@/lib/chain";
 import type { AppConfig } from "@/lib/config";
+import { activeNetwork, type Network } from "@/lib/network";
 import type { GameView, PlayerView } from "@/lib/views";
 
 const HEX_KEY = /^[0-9a-f]{64}$/;
@@ -18,8 +19,9 @@ function b64urlToHex(key: string): string {
   return Array.from(bin, (c) => c.charCodeAt(0).toString(16).padStart(2, "0")).join("");
 }
 
-export function duelLink(origin: string, gameId: number, secret: string): string {
-  return HEX_KEY.test(secret) ? `${origin}/duel/${gameId}#${hexToB64url(secret)}` : `${origin}/duel/${gameId}`;
+export function duelLink(origin: string, gameId: number, secret: string, network: Network = "testnet"): string {
+  const base = `${origin}/duel/${gameId}${network === "mainnet" ? "?net=mainnet" : ""}`;
+  return HEX_KEY.test(secret) ? `${base}#${hexToB64url(secret)}` : base;
 }
 
 export function duelLinkShown(origin: string, gameId: number): string {
@@ -52,7 +54,7 @@ interface InviteProps {
 }
 
 export function DuelInvite({ gameId, secret, busy, onCancel }: InviteProps) {
-  const link = secret ? duelLink(window.location.origin, gameId, secret) : null;
+  const link = secret ? duelLink(window.location.origin, gameId, secret, activeNetwork()) : null;
   const [copied, setCopied] = useState(false);
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
   const copy = async (): Promise<void> => {

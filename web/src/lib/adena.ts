@@ -1,4 +1,5 @@
 import type { CallResult, Caller } from "./chain";
+import { networkOf } from "./config";
 import { isAddress, realmCall } from "./realm";
 import type { KeyValue } from "./storage";
 
@@ -71,7 +72,7 @@ export async function connectAdena(api: AdenaApi, chainId: string, rpcUrl: strin
   if (acct.data?.chainId !== chainId) {
     let sw = await api.SwitchNetwork(chainId);
     if (sw.type === "UNADDED_NETWORK") {
-      const add = await api.AddNetwork({ chainId, chainName: `Testnet ${chainId}`, rpcUrl });
+      const add = await api.AddNetwork({ chainId, chainName: networkOf(chainId), rpcUrl });
       if (add.status !== "success") throw new AdenaError(refused(add, "add the network"));
       sw = await api.SwitchNetwork(chainId);
     }

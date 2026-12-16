@@ -13,6 +13,9 @@ export interface Job {
   readonly revealed: boolean;
 }
 
+const RPC_TIMEOUT_MS = 10_000;
+const GAS_PRICE_TTL_MS = 60_000;
+const GAS_PRICE_MARGIN = 1.1;
 const METHOD_GAS: Readonly<Record<string, number>> = { Fire: 12_000_000, Answer: 20_000_000, Speak: 10_000_000 };
 
 export const WAITING = 0;
@@ -62,6 +65,7 @@ export class Chain implements Seat {
   readonly #wallet: GnoWallet;
   readonly address: string;
   #gasPrice: { readonly amount: number; readonly gas: number } | null = null;
+  #gasPriceAt = 0;
 
   private constructor(o: ChainOptions, provider: GnoJSONRPCProvider, wallet: GnoWallet, address: string) {
     this.#o = o;
@@ -82,19 +86,30 @@ export class Chain implements Seat {
   }
 
   async height(): Promise<number> {
-    const res = await fetch(`${this.#o.rpc.replace(/\/$/, "")}/status`);
+    const res = await fetch(`${this.#o.rpc.replace(/\/$/, "")}/status`, { signal: AbortSignal.timeout(RPC_TIMEOUT_MS) });
     const body = (await res.json()) as { result: { sync_info: { latest_block_height: string } } };
     return Number(body.result.sync_info.latest_block_height);
   }
 
-  async #fee(gasWanted: number): Promise<string> {
-    if (!this.#gasPrice) {
-      const res = await fetch(`${this.#o.rpc.replace(/\/$/, "")}/abci_query?path="auth/gasprice"`);
+  async #price(): Promise<{ amount: number; gas: number }> {
+    if (this.#gasPrice && Date.now() - this.#gasPriceAt < GAS_PRICE_TTL_MS) return this.#gasPrice;
+    try {
+      const res = await fetch(`${this.#o.rpc.replace(/\/$/, "")}/abci_query?path="auth/gasprice"`, { signal: AbortSignal.timeout(RPC_TIMEOUT_MS) });
       const body = (await res.json()) as { result: { response: { ResponseBase: { Data: string } } } };
       const parsed = JSON.parse(Buffer.from(body.result.response.ResponseBase.Data, "base64").toString()) as { gas: string; price: string };
-      this.#gasPrice = { amount: Number(parsed.price.replace(/ugnot$/, "")), gas: Number(parsed.gas) };
+      const fresh = { amount: Number(parsed.price.replace(/ugnot$/, "")), gas: Number(parsed.gas) };
+      if (!(fresh.gas > 0) || !(fresh.amount >= 0)) throw new Error("the chain reported an unreadable gas price");
+      this.#gasPrice = fresh;
+      this.#gasPriceAt = Date.now();
+    } catch (err) {
+      if (!this.#gasPrice) throw err;
     }
-    const fee = Math.ceil((gasWanted * this.#gasPrice.amount) / this.#gasPrice.gas);
+    return this.#gasPrice;
+  }
+
+  async #fee(gasWanted: number): Promise<string> {
+    const price = await this.#price();
+    const fee = Math.ceil((gasWanted * price.amount * GAS_PRICE_MARGIN) / price.gas);
     return `${fee}ugnot`;
   }
 
