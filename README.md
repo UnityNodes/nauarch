@@ -150,34 +150,40 @@ For a local harbour, set `HARBOUR_ORIGINS=http://localhost:5173` and leave `HARB
 - The Nauarch's agent keeps his board between moves. The realm stops him lying about it, but if the agent goes down he loses on time.
 - A captain who plays against their own second account can farm medals and duel wins, and the daily missions a duel meets pay up to 30 gold a day per account from the Nauarch's treasury.
 
-## Roadmap
+## Roadmap: rewards and sustainability
 
-Players should be able to win GNOT, and the project should pay for itself. Most of the plumbing is already in the realm; these are the next steps.
+Nauarch is a game first. Every shot is proven to the realm, so nobody can cheat, including the Nauarch himself. The plan below is about two things: giving good captains something worth winning, and keeping the Nauarch at sea after the hackathon.
 
-**What a mainnet battle costs today.** About 1.14 GNOT to open, most of it a storage deposit for the battle's record, then about 0.016 GNOT a move. The setup screen shows this before you sail, priced from the chain.
+### What a battle costs today
 
-**How players earn**
-- Season prize: the top three captains of the week against the Nauarch split a GNOT prize 50/30/20 (at least 3 wins to rank). The realm can already hold and pay it; the first prize has not been announced yet.
-- Ranked battles: an optional GNOT entry, most of it into the week's prize fund and a small share to the project.
-- Weekend tournaments: a bracket with paid entry and prizes to the winners, every match proven on chain.
-- Nauarch bounties: a pot that grows until someone sinks a harder rung of the ladder first.
+Opening a battle on mainnet costs about 1.14 GNOT. Most of that is a storage deposit for the battle's record on chain. After that a move costs about 0.016 GNOT. The setup screen shows the price before you sail, read live from the chain.
 
-**How the project earns**
-- A share of every ranked battle and tournament entry.
-- Skin sales: three skins are sold for GNOT, half to the harbour and half to the prize fund.
-- Sponsored seasons: another Gno project funds the prize of a season in its colours.
+### Rewards for skill
 
-**How players find it**
-- Free testnet play with no wallet, then mainnet with Adena when they want real stakes.
-- Duel links to share with a friend in any chat.
-- Medals and relics as GRC721 trophies in the captain's own wallet.
-- A weekly season table and a post with the winners.
-- Guild against guild tournaments with Gno.land communities.
+- **Season prizes.** A season lasts a week. The three best captains against the Nauarch share a GNOT prize, 50, 30 and 20 percent, once they have at least three wins. The realm holds the prize and anyone can trigger the payout after the season; the first prize will be announced once the next realm version is live.
+- **Tournaments.** Weekend brackets where every match is a proven battle and the result is on chain for anyone to check.
+- **Bounties on the Nauarch.** A prize that grows until a captain sinks a harder rung of his ladder for the first time.
+- **Trophies that stay with you.** Medals, relics and season colours are GRC721 tokens in the captain's own wallet, each medal linked to the battle that won it.
 
-**Next realm version (v9)**
-- Store a battle more compactly, so opening one costs about 0.3 to 0.5 GNOT.
-- Stop counting wins on time in the season prize, so a stalled agent cannot be farmed.
-- Paid entry with a cash prize can count as gambling in some countries; that is checked before ranked battles open.
+### Keeping the lights on
+
+The Nauarch needs a server, an AI model and gas for his own moves. The plan is to cover that without an entry fee on ordinary battles; captains pay only the chain's own fees for their moves.
+
+- **Cosmetics.** Three ship skins are sold for GNOT. Half of every sale goes to the prize fund, half to running the game.
+- **Sponsored seasons.** A Gno.land project funds the prize of a season and the season carries its colours.
+- **Tournament share.** Where a tournament has an entry, a small share covers hosting and the rest goes to the prizes. Entries with cash prizes are checked against local rules before they open.
+
+### Bringing captains aboard
+
+- **Try first, for free.** Testnet play needs no wallet at all. Mainnet is for captains who want their battles to count.
+- **Duel links.** Challenge a friend with one link in any chat.
+- **A weekly table.** The season leaderboard is public in gnoweb, with a weekly post about the winners.
+- **Guild battles.** Tournaments between Gno.land communities.
+
+### Next realm version
+
+- Store a battle more compactly, bringing the cost of opening one down to about 0.3 to 0.5 GNOT.
+- Count only battles won by sinking the fleet toward the season prize, so a stalled agent can never be farmed.
 
 ## Layout
 
