@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Mark } from "@/scene/types";
-import { confirmedSunk, shipAt, sunkOwn } from "./sunk";
+import { confirmedSunk, firingShip, shipAt, sunkOwn } from "./sunk";
 
 const marks = (hits: number[], misses: number[]): Map<number, Mark> => new Map<number, Mark>([...hits.map((i): [number, Mark] => [i, "hit"]), ...misses.map((i): [number, Mark] => [i, "miss"])]);
 
@@ -49,5 +49,15 @@ describe("water around a sunk ship", () => {
     const clear = clearWater([[0, 1]], marks([0, 1], [2]));
     expect([...clear].sort((a, b) => a - b)).toEqual([10, 11, 12]);
     expect(clearWater([[55]], marks([55], [])).size).toBe(8);
+  });
+});
+
+describe("the ship that fires", () => {
+  it("is the biggest ship still afloat, and none once the fleet is sunk", () => {
+    const ships = [[0, 1, 2, 3], [10, 11, 12], [20]];
+    expect(firingShip(ships, [false, false, false])).toEqual([0, 1, 2, 3]);
+    expect(firingShip(ships, [true, false, false])).toEqual([10, 11, 12]);
+    expect(firingShip(ships, [true, true, false])).toEqual([20]);
+    expect(firingShip(ships, [true, true, true])).toBeNull();
   });
 });

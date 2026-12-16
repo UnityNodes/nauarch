@@ -85,3 +85,7 @@ export function clearWater(sunk: readonly (readonly number[])[], marks: Readonly
   }
   return out;
 }
+
+export function firingShip(ships: readonly (readonly number[])[], sunk: readonly boolean[]): readonly number[] | null {
+  return ships.reduce<readonly number[] | null>((best, s, i) => (sunk[i] || (best && s.length <= best.length) ? best : s), null);
+}

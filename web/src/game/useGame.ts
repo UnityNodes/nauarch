@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { makeBalance, makeCaller, makeBlockPace, makeHeight, makeViewer } from "@/lib/chain";
 import type { AppConfig } from "@/lib/config";
-import { AdenaError, connectAdena, guestAllowed, makeAdenaCaller, savedWallet, waitForAdena } from "@/lib/adena";
+import { AdenaError, approveSession, connectAdena, guestAllowed, makeAdenaCaller, savedWallet, waitForAdena, type AdenaApi } from "@/lib/adena";
+import { createSessionMessage, forgetSession, makeSessionCaller, newSessionKey, saveSession, storedSession } from "@/lib/session";
 import type { Caller } from "@/lib/chain";
 import { ensureGuest, GuestError, hasGuestKey, refuelGuest } from "@/lib/guest";
 import { fetchEvidence, fetchQuickAnswer, shareAnswer } from "@/lib/proofs";
@@ -30,19 +31,37 @@ interface Signer {
   readonly refuel?: () => Promise<boolean>;
 }
 
+async function sessionCaller(api: AdenaApi, cfg: AppConfig, store: ReturnType<typeof browserStorage>, accountId: string): Promise<Caller> {
+  const nowS = Math.floor(Date.now() / 1000);
+  const kept = storedSession(store, accountId, cfg.realm, nowS);
+  const ended = (): void => forgetSession(store);
+  if (kept) return makeSessionCaller(cfg.rpcUrl, cfg.realm, kept, ended);
+  const { session, publicKey } = await newSessionKey(accountId, cfg.realm, nowS);
+  try {
+    await approveSession(api, createSessionMessage(session, publicKey));
+  } catch (err) {
+    if (err instanceof AdenaError) return makeAdenaCaller(api, cfg.realm, accountId);
+    throw err;
+  }
+  saveSession(store, session);
+  return makeSessionCaller(cfg.rpcUrl, cfg.realm, session, ended);
+}
+
 async function signer(cfg: AppConfig, store: ReturnType<typeof browserStorage>): Promise<Signer> {
   if (savedWallet(store) === "adena") {
     const api = await waitForAdena();
     if (!api) throw new AdenaError(guestAllowed() ? "Adena is not installed in this browser. Install it, or switch back to playing as a guest." : "Mainnet is played with your own Adena wallet, and it is not installed in this browser. Install Adena, or play free on testnet.");
     const accountId = await connectAdena(api, cfg.chainId, cfg.rpcUrl.split(",")[0]?.trim() ?? cfg.rpcUrl);
-    return { accountId, caller: makeAdenaCaller(api, cfg.realm, accountId) };
+    return { accountId, caller: await sessionCaller(api, cfg, store, accountId) };
   }
   const g = await ensureGuest(store, cfg.apiUrl, makeBalance(cfg.rpcUrl));
   return { accountId: g.accountId, caller: makeCaller(cfg.rpcUrl, cfg.realm, g.accountId, g.secretKey), refuel: () => refuelGuest(cfg.apiUrl, g.accountId) };
 }
 
-export function walletKind(): "guest" | "adena" {
-  return savedWallet(browserStorage());
+export function approvesEachMove(realm: string, accountId: string | null): boolean {
+  const store = browserStorage();
+  if (savedWallet(store) !== "adena") return false;
+  return accountId === null || storedSession(store, accountId, realm, Math.floor(Date.now() / 1000)) === null;
 }
 
 function board(cfg: AppConfig): Promise<GameSession> {

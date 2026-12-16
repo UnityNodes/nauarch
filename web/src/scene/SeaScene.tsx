@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { CameraRig } from "./CameraRig";
 import { Effects } from "./Effects";
 import { Fleet } from "./Fleet";
-import { clearWater } from "@/lib/sunk";
+import { clearWater, firingShip } from "@/lib/sunk";
 import { Spyglass } from "./Spyglass";
 import { REVEAL_END, sunkShips } from "./grid";
 import { Labels } from "./Labels";
@@ -92,13 +92,12 @@ function Board({ side, ships, marks, look = null, hulls = "brine", wrecks = null
   const { effects } = useRuntime();
   const landed = useMarkFlights(side, marks, aiming, aimDelayMs);
   useEffect(() => {
-    const flagship = ships.reduce<readonly number[] | null>((best, s) => (!best || s.length > best.length ? s : best), null);
-    effects.setOrigin(side, flagship);
-  }, [effects, side, ships]);
-  useEffect(() => {
     if (side === "mine") effects.setTrail(look?.trail ?? null);
   }, [effects, side, look]);
   const sunk = useMemo(() => sunkShips(ships, landed), [ships, landed]);
+  useEffect(() => {
+    effects.setOrigin(side, firingShip(ships, sunk));
+  }, [effects, side, ships, sunk]);
   const struck = useMemo(() => (wrecks ?? []).filter((w) => w.every((c) => landed.get(c) === "hit")), [wrecks, landed]);
   const drowned = useMemo(() => (wrecks ? struck : ships.filter((_, i) => sunk[i])), [wrecks, struck, ships, sunk]);
   useEffect(() => {

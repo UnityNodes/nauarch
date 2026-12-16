@@ -107,7 +107,7 @@ export function Play({ cfg }: { readonly cfg: AppConfig }) {
       </main>
     );
   return (
-    <Shell title="Nauarch" text={savedWallet(browserStorage()) === "adena" ? "Signing you on with Adena. Approve the request in your wallet." : "Signing you on as a captain. No wallet, no popups."}>
+    <Shell title="Nauarch" text={savedWallet(browserStorage()) === "adena" ? "Signing you on with Adena. Approve the playing session once in your wallet; for the next 24 hours your moves sign themselves." : "Signing you on as a captain. No wallet, no popups."}>
       <Loader2 className="size-5 animate-spin text-brass" aria-label="Loading" />
     </Shell>
   );

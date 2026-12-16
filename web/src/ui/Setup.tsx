@@ -42,6 +42,7 @@ interface SetupProps {
   readonly ladder?: number;
   readonly tier?: number;
   readonly onTier?: (tier: number) => void;
+  readonly cost?: string | null;
 }
 
 type Tab = "fleet" | "colours";
@@ -131,7 +132,7 @@ export function Setup(p: SetupProps) {
       <div className="sticky bottom-0 -mx-3 -mb-3 grid gap-2 border-t border-line bg-[#10191f]/95 p-3 backdrop-blur-md max-sm:-mx-2.5 max-sm:-mb-2.5 max-sm:gap-1.5 max-sm:p-2 short:static short:col-start-2 short:m-0 short:gap-1.5 short:rounded-xl short:border short:p-2">
         {p.mode === "friend" ? (
           <>
-            <Opponent title="Duel a friend" stakes="Free · no stakes" />
+            <Opponent title="Duel a friend" stakes={p.cost ? "No gold at stake" : "Free · no stakes"} />
             <Button variant="brass" size="sm" onClick={p.onDuel} disabled={p.busy} className="w-full max-sm:h-11 max-sm:text-sm">
               <Swords aria-hidden />
               Create the duel link
@@ -145,13 +146,14 @@ export function Setup(p: SetupProps) {
               <Anchor aria-hidden />
               Set sail
             </Button>
+            {p.cost && <span className="text-center text-[11px] leading-snug text-muted">{p.cost}</span>}
             <span className={cn("text-center text-[11px] text-muted", !short && "short:hidden")}>{short && p.gold !== null ? `You hold ${p.gold.toString()} gold, so that is all you put in.` : p.gold !== null ? `You hold ${p.gold.toString()} gold` : "\u00a0"}</span>
           </>
         )}
         {p.onMode && (
           <button type="button" onClick={() => p.onMode?.(p.mode === "friend" ? "nauarch" : "friend")} disabled={p.busy} className="inline-flex min-h-7 items-center justify-center gap-1.5 text-xs font-semibold text-muted hover:text-ink disabled:opacity-50">
             {p.mode === "friend" ? <Anchor className="size-3.5" aria-hidden /> : <Swords className="size-3.5" aria-hidden />}
-            {p.mode === "friend" ? "Fight the Nauarch instead" : "Duel a friend instead, free"}
+            {p.mode === "friend" ? "Fight the Nauarch instead" : p.cost ? "Duel a friend instead, no gold at stake" : "Duel a friend instead, free"}
           </button>
         )}
       </div>

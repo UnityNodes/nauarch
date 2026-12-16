@@ -5,7 +5,7 @@ import { DuelInvite, duelFromLocation, JoinDuel, type DuelInviteRef } from "@/ui
 import { Button } from "@/components/ui/button";
 import { hitsOnMe, hitsOnThem, opponentOf, outcome, sideOf } from "@/game/engine";
 import type { GameSession } from "@/game/session";
-import { useReducedMotion, useSession, walletKind } from "@/game/useGame";
+import { approvesEachMove, useReducedMotion, useSession } from "@/game/useGame";
 import { useBattleFeed, type CalloutTone } from "@/game/useBattleFeed";
 import type { Mood } from "@/ui/NauarchPortrait";
 import { useBounties, useRivalLook, useSkins, type HarbourStats } from "@/game/useHarbour";
@@ -23,6 +23,9 @@ import { canUseUltra } from "@/scene/ultra/support";
 import { flagshipFor } from "@/scene/flagship";
 import { heightGrid } from "@/scene/chart/heightGrid";
 import { randomSeaDay, seaDayForBattle } from "@/scene/weatherChoice";
+import { makePrices } from "@/lib/chain";
+import { battleCost, costLine } from "@/lib/fees";
+import { activeNetwork } from "@/lib/network";
 import { savedWallet } from "@/lib/adena";
 import { loadOrCreateKey } from "@/lib/guest";
 import { browserStorage } from "@/lib/storage";
@@ -167,6 +170,17 @@ export function PlayPage({ cfg, session, stats, landing, onEnter }: PlayPageProp
     setView("chart");
   }, [session]);
   const [mode, setMode] = useState<BattleMode>("nauarch");
+  const [cost, setCost] = useState<string | null>(null);
+  useEffect(() => {
+    if (activeNetwork() !== "mainnet") return;
+    let live = true;
+    makePrices(cfg.rpcUrl)()
+      .then((p) => live && setCost(costLine(battleCost(p))))
+      .catch(() => live && setCost(null));
+    return () => {
+      live = false;
+    };
+  }, [cfg.rpcUrl]);
   const [askLeave, setAskLeave] = useState(false);
   const leaving = snap.busy === "Striking colours";
   const strike = useCallback(() => {
@@ -199,7 +213,7 @@ export function PlayPage({ cfg, session, stats, landing, onEnter }: PlayPageProp
   const canFire = (step === "fire" || snap.canQueue) && snap.busy === null && !shotsInAir;
   const theirTurn = duel ? step === "wait" || step === "answer" : spyglassOn;
   const focus = inBattle && result === null ? (theirTurn ? "mine" : "enemy") : null;
-  const planned = inBattle && !result ? turnOf({ wallet: walletKind() === "adena", step: snap.canQueue ? "fire" : step, busy: snap.busy, aiming: snap.marks.aiming, incoming: g?.pending_index ?? null, rival, phase: g?.status ?? null, foe: duel ? null : foe }) : null;
+  const planned = inBattle && !result ? turnOf({ wallet: approvesEachMove(cfg.realm, snap.accountId), step: snap.canQueue ? "fire" : step, busy: snap.busy, aiming: snap.marks.aiming, incoming: g?.pending_index ?? null, rival, phase: g?.status ?? null, foe: duel ? null : foe }) : null;
   const turn = planned && (step === "fire" || snap.canQueue) && shotsInAir ? inFlightTurn(feed.flight, duel ? (rival ?? "Your friend") : foe) : planned;
   const showLanding = landing && !inBattle && joinId === null;
   const onChart = !inBattle && joinId === null && !landing && view === "chart";
@@ -384,6 +398,7 @@ export function PlayPage({ cfg, session, stats, landing, onEnter }: PlayPageProp
             ladder={ladder}
             tier={rungPick}
             onTier={setTier}
+            cost={cost}
             cells={draft}
             onCells={setDraft}
             onShuffle={shuffle}

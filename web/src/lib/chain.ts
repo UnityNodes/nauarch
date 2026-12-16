@@ -1,12 +1,13 @@
 import { GnoJSONRPCProvider, GnoWallet } from "@gnolang/gno-js-client";
 import { TransactionEndpoint } from "@gnolang/tm2-js-client";
+import type { ChainPrices } from "./fees";
 import { realmCall, realmView } from "./realm";
 
 const VIEW_TIMEOUT_MS = 8_000;
-const CALL_TIMEOUT_MS = 60_000;
+export const CALL_TIMEOUT_MS = 60_000;
 const DEPOSIT_UGNOT = 0;
 
-function withTimeout<T>(promise: Promise<T>, ms: number, what: string): Promise<T> {
+export function withTimeout<T>(promise: Promise<T>, ms: number, what: string): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<never>((_, reject) => {
     timer = setTimeout(() => reject(new Error(`${what} timed out`)), ms);
@@ -37,7 +38,7 @@ export interface Rpc {
 
 const providers = new Map<string, Promise<GnoJSONRPCProvider>>();
 
-function provider(rpcUrl: string): Promise<GnoJSONRPCProvider> {
+export function provider(rpcUrl: string): Promise<GnoJSONRPCProvider> {
   const url = rpcUrl.split(",")[0]?.trim() ?? rpcUrl;
   let p = providers.get(url);
   if (!p) {
@@ -106,6 +107,15 @@ export function makeBlockPace(rpcUrl: string, height: () => Promise<number> = ma
   };
 }
 
+export function makePrices(rpcUrl: string): () => Promise<ChainPrices> {
+  return async () => {
+    const p = await provider(rpcUrl);
+    const [gas, storage] = await Promise.all([p.getGasPrice(), p.getStoragePrice()]);
+    if (!gas || !(gas.gas > 0)) throw new Error("the chain did not report a gas price");
+    return { gasUgnot: gas.amount, gasUnits: gas.gas, storageUgnotPerByte: Number(storage.amount) };
+  };
+}
+
 export function makeBalance(rpcUrl: string): (address: string) => Promise<number> {
   return async (address) => {
     const p = await provider(rpcUrl);
@@ -118,7 +128,7 @@ export function makeViewer(rpcUrl: string, realm: string): Viewer {
   return { view: <T>(method: string, args: object = {}) => realmView(rpc, method, args) as Promise<T> };
 }
 
-function decodeData(b64: string | null | undefined): unknown {
+export function decodeData(b64: string | null | undefined): unknown {
   if (!b64) return undefined;
   try {
     const text = new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
@@ -130,7 +140,7 @@ function decodeData(b64: string | null | undefined): unknown {
   }
 }
 
-function errorText(err: unknown): string {
+export function errorText(err: unknown): string {
   if (typeof err === "object" && err !== null) {
     const log = (err as { log?: unknown }).log;
     if (typeof log === "string" && log) return log;
@@ -138,7 +148,7 @@ function errorText(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
 
-interface Committed {
+export interface Committed {
   readonly hash: string;
   readonly deliver_tx?: { readonly ResponseBase?: { readonly Data?: string | null; readonly Error?: unknown; readonly Log?: string } };
 }

@@ -247,13 +247,13 @@ export function sections(l: Live): Section[] {
       short: "Key and fees",
       body: (
         <ul>
-          {l.mainnet && <li>On mainnet there is no guest key: you play with your own Adena wallet and every move is a transaction you approve and pay for in GNOT. The guest key described below works only on testnet, where the GNOT is free.</li>}
+          {l.mainnet && <li>On mainnet there is no guest key: you play with your own Adena wallet and pay the fees in GNOT. Adena asks once for a playing session, a key kept in this browser that may only call this realm, for 24 hours and at most 10 GNOT. After that your moves sign themselves without a popup. The guest key described below works only on testnet, where the GNOT is free.</li>}
           <li>The first time you start playing as a guest (Take command, a duel link, or switching back from Adena), the browser makes a secp256k1 key and keeps it in local storage. Its address (<code>g1…</code>) is your captain.</li>
           <li>The harbour sends that address a few GNOT so it can pay fees. It tops you up when you run low, a few times an hour per address, with hourly and daily caps per IP address and a daily cap in total.</li>
           <li>Every move is a <code>MsgCall</code> to the realm, signed by your browser. A guest never sees a fee prompt.</li>
           <li>It's an ordinary Gno account. It holds your fuel, your gold and your relics.{l.mainnet ? " On mainnet the fuel is real GNOT; gold and relics stay inside the game." : " On testnet all of it is worth nothing outside the game."}</li>
           <li>Clearing your browser storage loses the key, and with it the captain.</li>
-          <li>Prefer your own wallet? Press <b>Connect Adena</b>. The same calls are then signed by Adena on {l.network} and paid from your own GNOT, and your relics live in your wallet. Duel chat needs the guest key, so it is off for Adena captains.</li>
+          <li>Prefer your own wallet? Press <b>Connect Adena</b>. Adena approves one playing session on {l.network}: a key kept in this browser that may only call this realm, for 24 hours and at most 10 GNOT, paid from your own GNOT. Your moves then sign themselves, and your relics live in your wallet. Decline the session and Adena asks for every move instead. Duel chat needs the guest key, so it is off for Adena captains.</li>
         </ul>
       ),
     },

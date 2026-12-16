@@ -49,7 +49,7 @@ He also learns. One legal fleet per captain per day, revealed after a battle of 
 
 | Do this | You will see |
 |---|---|
-| Open [the site](https://nauarch.unitynodes.com) and press **Take command** | On testnet a guest key is made in your browser and the harbour sends it 5 GNOT for fees, so you need no extension or seed phrase. On mainnet you play with your own Adena wallet and pay the fees yourself. |
+| Open [the site](https://nauarch.unitynodes.com) and press **Take command** | On testnet a guest key is made in your browser and the harbour sends it 5 GNOT for fees, so you need no extension or seed phrase. On mainnet you play with your own Adena wallet and pay the fees yourself: Adena approves one 24-hour playing session, a browser key that may only call this realm and spend at most 10 GNOT, so moves need no further popups. |
 | Press **Shuffle** or drag ships, then **Set sail** | `ChallengeNauarch` goes on chain with only the Merkle root of your board. Only the cells already shot leave your browser before the end. |
 | Fire at a cell | `Fire` is a transaction. The Nauarch answers with `Answer`, carrying the salt and proof for that cell. |
 | Watch his first shots | The bubble says why he chose the cell: "hunting from the Admiralty map", "finishing your wounded ship", "he remembers you" or "open-water odds". |
@@ -89,7 +89,7 @@ browser (guest key or Adena)            Nauarch agent (gnomcp)
   Relics change how a ship looks and nothing about how it plays.
 - **A GNOT prize without stakes.** Nobody stakes GNOT to play. A season's prize is fixed by the owner before the season starts, from a fund fed by deposits and by half of every skin sale, and cannot be changed or withdrawn once the season is on. `PaySeasonPrize`, callable by anyone after the season, splits it 50/30/20 among the top three by prize points: the XP of each win against the Nauarch's side with a fleet the realm proved legal, times the rung. Three such wins are needed, duels and losses earn none, each captain gets ten challenges a day, and unclaimed places return to the fund.
 - **Seasons and bounties.** A season is 7 days of 24,000 blocks each. Season XP and duel wins are ranked on chain. Three daily bounties, such as "sink a fleet with at least 45% of shots on target", pay 25 XP and 10 gold from the Nauarch's treasury (the gold only while the treasury holds it) when a win by sinking the fleet, in a battle of 20 shots or more, meets them.
-- **Wallets.** On mainnet only Adena signs. On testnet the default is a guest key in the browser, fuelled by the harbour with per-address and per-IP limits. **Connect Adena** signs the same calls through `adena.DoContract`, so relics live in your own wallet.
+- **Wallets.** On mainnet only Adena signs, once, for an account session (gno v1.9 `MsgCreateSession`) scoped to `vm/exec` on this realm; the browser signs each move with the session key as the captain. On testnet the default is a guest key in the browser, fuelled by the harbour with per-address and per-IP limits. **Connect Adena** signs the same calls through `adena.DoContract`, so relics live in your own wallet.
 
 <p align="center"><img src="docs/media/relics.jpg" alt="A flagship relic" width="70%"></p>
 

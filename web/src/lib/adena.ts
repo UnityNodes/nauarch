@@ -1,6 +1,7 @@
 import type { CallResult, Caller } from "./chain";
 import { networkOf } from "./config";
 import { activeNetwork, type Network } from "./network";
+import { SESSION_CREATE_GAS } from "./session";
 import { isAddress, realmCall } from "./realm";
 import type { KeyValue } from "./storage";
 
@@ -99,6 +100,13 @@ function decodeData(b64: string | null | undefined): unknown {
   } catch {
     return undefined;
   }
+}
+
+export async function approveSession(api: AdenaApi, message: { readonly type: string; readonly value: object }): Promise<void> {
+  const r = await api.DoContract({ messages: [message], gasFee: Math.ceil(SESSION_CREATE_GAS / 1000), gasWanted: SESSION_CREATE_GAS, memo: "" });
+  if (r.status !== "success") throw new AdenaError(refused(r, "open a playing session"));
+  const base = r.data?.deliver_tx?.ResponseBase;
+  if (base?.Error) throw new AdenaError(base.Log || "the chain refused the playing session");
 }
 
 export function makeAdenaCaller(api: AdenaApi, realm: string, accountId: string): Caller {
