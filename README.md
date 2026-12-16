@@ -150,6 +150,35 @@ For a local harbour, set `HARBOUR_ORIGINS=http://localhost:5173` and leave `HARB
 - The Nauarch's agent keeps his board between moves. The realm stops him lying about it, but if the agent goes down he loses on time.
 - A captain who plays against their own second account can farm medals and duel wins, and the daily missions a duel meets pay up to 30 gold a day per account from the Nauarch's treasury.
 
+## Roadmap
+
+Players should be able to win GNOT, and the project should pay for itself. Most of the plumbing is already in the realm; these are the next steps.
+
+**What a mainnet battle costs today.** About 1.14 GNOT to open, most of it a storage deposit for the battle's record, then about 0.016 GNOT a move. The setup screen shows this before you sail, priced from the chain.
+
+**How players earn**
+- Season prize: the top three captains of the week against the Nauarch split a GNOT prize 50/30/20 (at least 3 wins to rank). The realm can already hold and pay it; the first prize has not been announced yet.
+- Ranked battles: an optional GNOT entry, most of it into the week's prize fund and a small share to the project.
+- Weekend tournaments: a bracket with paid entry and prizes to the winners, every match proven on chain.
+- Nauarch bounties: a pot that grows until someone sinks a harder rung of the ladder first.
+
+**How the project earns**
+- A share of every ranked battle and tournament entry.
+- Skin sales: three skins are sold for GNOT, half to the harbour and half to the prize fund.
+- Sponsored seasons: another Gno project funds the prize of a season in its colours.
+
+**How players find it**
+- Free testnet play with no wallet, then mainnet with Adena when they want real stakes.
+- Duel links to share with a friend in any chat.
+- Medals and relics as GRC721 trophies in the captain's own wallet.
+- A weekly season table and a post with the winners.
+- Guild against guild tournaments with Gno.land communities.
+
+**Next realm version (v9)**
+- Store a battle more compactly, so opening one costs about 0.3 to 0.5 GNOT.
+- Stop counting wins on time in the season prize, so a stalled agent cannot be farmed.
+- Paid entry with a cash prize can count as gambling in some countries; that is checked before ranked battles open.
+
 ## Layout
 
 ```
