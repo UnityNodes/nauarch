@@ -312,9 +312,9 @@ func BountiesJSON(addr address) string {
 
 func renderSeason(n int) string {
 	var sb strings.Builder
-	cur := seasonNow()
+	current := seasonNow()
 	state := "in progress"
-	if n < cur {
+	if n < current {
 		state = "closed"
 	}
 	sb.WriteString("# Season " + strconv.Itoa(n) + "\n\n" + state + ". A season is " + strconv.Itoa(DaysPerSeason) + " days of " + strconv.Itoa(BlocksPerDay) + " blocks. The top three by XP take the season's gold, silver and bronze colours as GRC721 skins.\n\n")
