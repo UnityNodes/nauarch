@@ -84,7 +84,7 @@ export function sections(l: Live): Section[] {
       short: "Quick start",
       body: (
         <ol>
-          <li>Open the site and press <b>Take command</b>. {l.mainnet ? "Adena asks you to connect, and the realm enlists you" : "Your browser makes a key, the harbour fuels it, and the realm enlists you"} with {v(l.startGold)} gold on your first move.</li>
+          <li>Open the site and press <b>Take command</b>. {l.mainnet ? "Adena asks you to connect, and the realm enlists you" : "Your browser makes a key, the harbour fuels it, and the realm enlists you"} with {v(l.startGold)} gold on your first move. You land on the sea chart: sail to one of his patrols and press <b>Engage</b>, or press <b>Prepare for battle</b>.</li>
           <li>Place your ships: drag a ship, or tap it and then open water to move it, press <b>Turn</b> (or tap it again) to turn it, or press Shuffle. Once the Admiralty map holds boards, red cells show where captains hid most often. Hide in the cold water.</li>
           <li>Press <b>Set sail</b>, and wait for his opening shot: whoever accepts a battle fires first. Then tap a cell in the fog to fire. A hit lets you fire again.</li>
           <li>When the battle ends, press <b>Verify</b> to re-check the Nauarch's proofs in your browser.</li>

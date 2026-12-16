@@ -59,14 +59,12 @@ export function Play({ cfg }: { readonly cfg: AppConfig }) {
     setLanding(true);
   }, []);
   useEffect(() => subscribeRoute(() => askedForHome() && home()), [home]);
-  const [fresh, setFresh] = useState(false);
   const enter = useCallback(() => {
     markLanded();
     sound.unlock();
-    setFresh(true);
     setLanding(false);
   }, []);
-  if (boot.kind === "ready") return <PlayPage cfg={cfg} session={boot.session} stats={stats} landing={landing} onEnter={enter} openSetup={fresh} />;
+  if (boot.kind === "ready") return <PlayPage cfg={cfg} session={boot.session} stats={stats} landing={landing} onEnter={enter} />;
   if (boot.kind === "error" && !landing)
     return (
       <Shell title="Could not board" text={boot.message}>

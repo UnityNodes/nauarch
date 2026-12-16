@@ -64,10 +64,9 @@ interface PlayPageProps {
   readonly stats: HarbourStats;
   readonly landing: boolean;
   readonly onEnter: () => void;
-  readonly openSetup?: boolean;
 }
 
-export function PlayPage({ cfg, session, stats, landing, onEnter, openSetup = false }: PlayPageProps) {
+export function PlayPage({ cfg, session, stats, landing, onEnter }: PlayPageProps) {
   const snap = useSession(session);
   const reducedMotion = useReducedMotion();
   const fly = useCallback((token: string) => session.flyColours(token), [session]);
@@ -155,7 +154,7 @@ export function PlayPage({ cfg, session, stats, landing, onEnter, openSetup = fa
     if (joinRef === null) return;
     void session.join(joinRef.gameId, joinRef.secret, draft).then((ok) => ok && forgetInvite());
   }, [session, draft, joinRef, forgetInvite]);
-  const [view, setView] = useState<"chart" | "setup">(openSetup ? "setup" : "chart");
+  const [view, setView] = useState<"chart" | "setup">("chart");
   const [encounter, setEncounter] = useState<Encounter | null>(null);
   const captains = useMapCaptains(cfg, snap.accountId);
   const [dayPick, setDayPick] = useState(() => randomSeaDay());

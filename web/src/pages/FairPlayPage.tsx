@@ -21,7 +21,7 @@ const STACK = ["Gno 1.8 realm", "seabed Merkle package", "GRC20 gold", "GRC721 r
 const DOORS = [
   { href: "/replay", icon: Clapperboard, title: "Watch a finished battle", line: "Once his side has sunk a captain's fleet, that battle is replayed from the realm and the harbour's record in about a minute, with his lines and his fleet rising from its sealed root at the end." },
   { href: "/", icon: Anchor, title: "Play the Nauarch", line: "Open it in a fresh browser. Nothing to install: your browser makes a key, the harbour fuels it, and you fire in seconds." },
-  { href: "/", icon: Swords, title: "Duel a friend", line: "Press Take command, then Duel a friend instead, then Create the duel link, and send it. They play from their own browser, no wallet either, with the same proofs on every answer." },
+  { href: "/", icon: Swords, title: "Duel a friend", line: "Press Take command, then Invite a friend on the sea chart, then Create the duel link, and send it. They play from their own browser, no wallet either, with the same proofs on every answer." },
   { href: "/admiralty", icon: MapIcon, title: "Admiralty map", line: "Where captains hide ships, built only from boards the realm checked at reveal. His higher captains weigh the hot cells when they aim." },
   { href: "/treasury", icon: Coins, title: "Treasury", line: "Bounties shrink and entry fees rise as he grows poor. Simulate 50 battles to see whether his treasury holds." },
 ] as const;
